@@ -5,8 +5,105 @@
 <link>http://bytepacking.free.fr/</link>
 <description>Carnet de notes d'un traducteur passionné d'IA</description>
 <language>fr</language>
-<lastBuildDate>Fri, 06 Nov 2026 00:00:00 +0000</lastBuildDate>
+<lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate>
 <atom:link href="http://bytepacking.free.fr/feed.xml" rel="self" type="application/rss+xml" />
+<item>
+<title>04-12-2026</title>
+<link>http://bytepacking.free.fr/#04-12-2026</link>
+<guid isPermaLink="false">logbook-04-12-2026</guid>
+<pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+<description><![CDATA[<p id="04-12-2026"><b>04-12-2026</b></p>
+<p>Depuis quelques jours, en grande partie grâce à Opus, mon projet de "pipeline de traduction" commence à tenir la route. Je lui donne un document Word de 24 000 mots et il traduit tout en produisant un document équivalent qui respecte la mise en page. On est loin des moines copistes du Nom de la Rose. La pipeline est un peu compliquée à mon goût avec pas mal d'étapes mais j'ai bon espoir de la simplifier car certaines ne me sembelent pas essentielles. Mais c'est le cheminement qui est intéressant.</p>]]></description>
+</item>
+
+<item>
+<title>03-12-2026</title>
+<link>http://bytepacking.free.fr/#03-12-2026</link>
+<guid isPermaLink="false">logbook-03-12-2026</guid>
+<pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+<description><![CDATA[<p id="03-12-2026"><b>03-12-2026</b></p>
+<p>Cette nuit, à l'occasion d'une insomnie je tombe sur <a href="https://www.youtube.com/watch?v=3wCkFtIz88g">une courte vidéo de Nick Saraev</a> qui nous explique comment Andrej Karpathy procède désormais pour coder. Je trouve l'approche, dont voici la liste ci-dessous, intéressante.</p>
+<p>Karpathy :<br>• utilise Claude Code Desktop App avec Opus 5.5 réglé sur "medium" par défaut<br>• ne lit plus le code ni le modifie<br>• ne lance plus de commandes dans le terminal<br>• parle à Claude en langage naturel avec un outil de reconnaissance vocale<br>• demande à Claude de communiquer en utilisant un anglais technique simplifié suivant la norme internationale ASD STE-100 (Simplified Technical English) pour l'aviation<br>• produit des prompts de plus en plus courts, voire simplistes<br>• demande à Claude de générer un schéma ou une page html, voire une vidéo d'explication quand il ne comprend pas quelque chose ("une image vaut mieux que 1000 mots")<br>• se méfie des benchmarks et conseille <a href="https://epoch.ai/eci">Epoch ECI</a> une sorte de "méta-benchmark"<br>• utilise <a href="https://code.claude.com/docs/en/workflows">Claude Code Workflows</a> pour orchestrer plusieurs instances de Sonnet à partir d'Opus<br>• préfère partager la source des données et le prompt utilisé plutôt que le code lui-même, devenu abstrait et facilement reproductible par tout un chacun<br>• fait preuve de courtoisie quand il demande quelque chose à Claude.</p>]]></description>
+</item>
+
+<item>
+<title>30-11-2026</title>
+<link>http://bytepacking.free.fr/#30-11-2026</link>
+<guid isPermaLink="false">logbook-30-11-2026</guid>
+<pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+<description><![CDATA[<p id="30-11-2026"><b>30-11-2026</b></p>
+<p>« Hallucinations are not a flaw. They're part of the system because they're probabilistic. We [humans] are not little fact machines. We dream of the future. We think about things that are outside the realm of where we are. And so this is what LLMs are doing, whether we like it or not. So one way I like to think about it is LLMs are just brains in a box. Tokens in, tokens out. That's what they are. » -- Frank Coyle, UC Berkeley</p>]]></description>
+</item>
+
+<item>
+<title>27-11-2026</title>
+<link>http://bytepacking.free.fr/#27-11-2026</link>
+<guid isPermaLink="false">logbook-27-11-2026</guid>
+<pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+<description><![CDATA[<p id="27-11-2026"><b>27-11-2026</b></p>
+<p>Il semblerait qu'Anthropic ait copié Pi concernant <a href="https://code.claude.com/docs/en/code-mode">Code Mode</a>, une fonctionalité expérimentale ajoutée à Claude Code le 17 novembre, soit un mois après Earendil/Pi, qui a choisi une formulation en un seul mot (<a href="https://github.com/earendil-works/pi/tree/main/packages/codemode">codemode</a>). J'en avais parlé ici le 18 octobre dernier.</p>]]></description>
+</item>
+
+<item>
+<title>24-11-2026</title>
+<link>http://bytepacking.free.fr/#24-11-2026</link>
+<guid isPermaLink="false">logbook-24-11-2026</guid>
+<pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
+<description><![CDATA[<p id="24-11-2026"><b>24-11-2026</b></p>
+<p>Nouvelle <a href="https://www.youtube.com/watch?v=JNexz3Tbiu8">intervention</a> d'Armin Ronacher, qui mène une réflexion sur l'évolution des modèles "frontières" de codage agentique depuis environ un an. Il présente des statistiques très parlantes (basées sur ses logs de session) à l'aide de différents graphiques. Il explique par exemple que certaines techniques (extensions, skills...) encore nécessaires il y a quelques mois ne le sont plus avec l'arrivée de nouveaux modèles plus "intelligents", ou que le nombre de corrections qu'il doit apporter un agent est en nette baisse avec chaque nouveau modèle. La présentation qu'il utilise dans sa communication est disponible <a href="https://mitsuhiko.github.io/talks/the-software-atelier/">sur son site</a>.</p>]]></description>
+</item>
+
+<item>
+<title>18-11-2026</title>
+<link>http://bytepacking.free.fr/#18-11-2026</link>
+<guid isPermaLink="false">logbook-18-11-2026</guid>
+<pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
+<description><![CDATA[<p id="18-11-2026"><b>18-11-2026</b></p>
+<p>Novembre. Jours sombres. Pluie et vent. J'adore en fait. J'aime quand la nature se rappelle à nous autrement que par le feu de l'été.</p>
+<p>Ce soir je visionne la <a href="https://youtu.be/qbsb9DpdZ6s">dernière vidéo</a>, passionnante, de 3Blue1Brown. Compression égale intelligence. C'est le dernier volet d'une trilogie basée sur la théorie de l'information de Shannon. Même si je trouve que Grant Sanderson ne fait pas de pauses assez longues entre ses phrases, on ne peut que reconnaitre l'extrême qualité de la manière dont il traite ses sujets.</p>
+<p>Puis l'algorithme de YouTube me recommande <a href="https://youtu.be/UhrhF8VJLvU">une autre vidéo</a>, peut-être générée par IA, mais vraiment très intéressante. Elle raconte comment Will DePue, un ingénieur et chercheur chez OpenAI qui travaille maintenant pour Anthropic, a trouvé <a href="https://unemploymentlabs.com/checkpoint-forensics">une méthode</a> très très astucieuse pour montrer que les modèles chinois, surtout depuis cette année, sont probablement entraînés sur des GPU américains (NVIDIA Blackwell) malgré l'embargo. Son approche est très fûtée. Quelle merveille que l'esprit humain.</p>]]></description>
+</item>
+
+<item>
+<title>13-11-2026</title>
+<link>http://bytepacking.free.fr/#13-11-2026</link>
+<guid isPermaLink="false">logbook-13-11-2026</guid>
+<pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
+<description><![CDATA[<p id="13-11-2026"><b>13-11-2026</b></p>
+<p>J'utilise de plus en plus les outils de codage pour manipuler et transformer du texte dans le cadre de mon boulot.</p>
+<p>Je me suis amusé à créer un clone de DeepL Write, une fonctionnalité qui permet d'améliorer un texte en proposant des formulations alternatives. J'utilise DeepSeek pour développer la structure et l'ergonomie de l'outil, qui fait appel aux modèles d'Anthropic et d'OpenAI pour améliorer le texte. Je donne l'outil en test à une de mes collègues. Coût de l'opération : environ 0,30 € et quelques centimes à chaque utilisation, contre 600 euros de licences DeepL par an.</p>
+<p>Autre projet sur lequel je travaille actuellement : le sous-titrage en français d'une vidéo en japonais avec comme point de départ la vidéo et un script en français des propos de l'intervenante. J'extrais l'audio de la vidéo et fais appel au deux modèles Whisper de Groq pour la génération de sous-titres en japonais. Problème, l'intervenante prononce quelques phrases en français au début, ce qui semble perturber la qualité de la sortie (sous-titres non synchronisés).</p>
+<p>Je fais travailler DeepSeek sur ces fichiers avec le prompt suivant :</p>
+<p><pre><code>I want to obtain subtitles in French for @yukie.mp4. I have extracted the audio from the video and generated subtitles in Japanese using Whisper Large V3 and Whisper Large V3 Turbo. The speaker says a few words in French at the beginning of her presentation. These are cued in @yukie_ja_large-v3.srt, but the following japanese subs cues are off. I have translated @yukie_ja_large-v3.srt into French using DeepL Pro (@yukie_ja_fr_deepl.srt) and I also have a translation in French of the original text that is supposed to be said in the video. Can you help me obtain professional subtitles in French for the entire video?</code></pre></p>
+<p>Vingt minutes plus tard, j'obtiens des sous-titres en français calés quasiment parfaits. Je vérifie et ils collent parfaitement à la vidéo. DeepSeek a pris l'initiative de regénérer les sous-titres en japonais sur ma machine en faisant appel à Faster-Whisper. Prendre le temps de lire le détail des tokens de réflexion est très instructif. Ce que j'avais fait avec Opus il y a quelques mois, même si ce n'était pas tout à fait la même tâche, est maintenant possible avec DeepSeek-v4-Flash, à un coût bien moindre.</p>]]></description>
+</item>
+
+<item>
+<title>09-11-2026</title>
+<link>http://bytepacking.free.fr/#09-11-2026</link>
+<guid isPermaLink="false">logbook-09-11-2026</guid>
+<pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate>
+<description><![CDATA[<p id="09-11-2026"><b>09-11-2026</b></p>
+<p>On trouve maintenant des chaînes YouTube basées sur des "dark factories" qui visiblement produisent des vidéos à la chaîne, de manière complètement autonome. Une vidéo est mise en ligne toutes les 30 minutes en moyenne, comme avec <a href="https://www.youtube.com/channel/UCGSPFJma4Lj-XFjOO5thlfg">cet exemple</a> : 57 vidéos mises en ligne en 24h ! 🤮</p>]]></description>
+</item>
+
+<item>
+<title>08-11-2026</title>
+<link>http://bytepacking.free.fr/#08-11-2026</link>
+<guid isPermaLink="false">logbook-08-11-2026</guid>
+<pubDate>Sun, 08 Nov 2026 00:00:00 +0000</pubDate>
+<description><![CDATA[<p id="08-11-2026"><b>08-11-2026</b></p>
+<p>J'ai récemment essayé d'affiner une méthode de détection de la langue de chaînes de caractères pour le projet de JB commencé il y a un an déjà. Nous étions alors partis sur une fonction en Python qui analysait chaque énoncé d'une liste en faisant appel à un modèle de Groq. Ça fonctionnait plutôt bien, mais le modèle utilisé a depuis été retiré de la liste et JB avait des problèmes pour lui trouver un remplaçant.</p>
+<p>J'ai fait quantité de tests avec les autres modèles de Groq, puis des modèles d'autres fournisseurs (Anthropic, Google, Albert, DeepSeek), puis avec gemma-27b en local. J'ai également découvert et testé des modèles de machine learning comme <a href="https://fasttext.cc/">FastText</a> ou <a href="https://github.com/cisnlp/GlotLID">GlotLID</a>, qui donnent des résultats inférieurs en qualité aux LLM, mais sont gratuits, fonctionnent en local et sont très rapides.</p>
+<p>Au bout de plusieurs jours j'avais fait tellement d'essais que j'avais rempli un répertoire et ne savais plus où donner de la tête. J'ai demandé à Haïku de me faire un rapport sur la performance des modèles locaux. Il a produit 3 documents au lieu d'un, toujours cette propension au bavardage des modèles d'Anthropic mais bon, il faut reconnaitre que le rapport était très instructif.</p>
+<p>Quelques tests supplémentaires plus tard, j'ai renouvelé la demande (à DeepSeek cette fois) d'un rapport plus ambitieux sur l'approche globale depuis le début. DeepSeek a fait un gros boulot pour reconstituer toute la démarche. A un moment je le regarde réfléchir à toute vitesse et là j'ai une petite surprise. J'aperçois une fraction de seconde les mots "blog" et "logbook", le nom du répertoire qui contient mon blog, pas du tout dans la même arborescence que le répertoire de travail du clanker.</p>
+<p><pre><code>There's a logbook (Nextcloud/PYTHON/logbook/feed.xml + ai_stream.txt) — the user's blog. It might mention the language detection project! Let me grep for "langue" / "language detector" / "Breton" in the logbook. This could give dates/motivation/quotes — valuable context.</code></pre></p>
+<p>Et quelques secondes après :</p>
+<p><pre><code>Great context! The logbook has a 29 October 2025 post about the original Groq script (kimi-k2, then gpt-oss-120b unsupported), and the "portugais → pt" ambiguity. And a later post about structured outputs. Let me read the relevant logbook entries around line 718 and 2269 to extract quotes about the project's origin and the model choices. Also search for "Groq" entries describing rate limits ("API bridée"). Let me grep logbook for "Groq" and "Albert".</code></pre></p>
+<p>La grande question maintenant est la suivante. Comment DeepSeek pouvait savoir que (1) j'avais un blog et (2) où il se trouvait s'il n'avait pas préalablement scanné toute l'arborescence de mon répertoire /home à un moment ou un autre ? De plus, les sous-répertoires de /home/seb/Nextcloud contiennent des données personnelles et professionnelles. Je savais qu'avec pi, le clanker peut effectivement faire tout ce qu'il veut sur ma machine (YOLO par défaut) et n'est pas restreint au seul répertoire de travail. Mais je pensais naïvement que les IA seraient moins « indiscrètes ». En tous cas là je l'ai pris la main dans le sac. J'ai depuis (mais un peu tard) retiré certains répertoires « sensibles » de l'ordi.</p>
+<p>Le rapport de DeepSeek était très intéressant. Il conclut sans surprise que les LLM sont beaucoup plus performants que les modèles de ML pour identifier correctement les langues de la liste. Ils traitent toutes les entrées en une seule fois, font des comparaisons et déduisent la langue de chaque entrée avec ~98% de fiabilité, contre ~93% avec le modèle GlotLID si celui-ci est guidé par une whitelist des langues attendues. J'utilise VSCode avec l'extension Markdown Preview Enhanced installée pour visualiser le rapport dans un navigateur via le serveur "crossnote" (très pratique).</p>]]></description>
+</item>
+
 <item>
 <title>06-11-2026</title>
 <link>http://bytepacking.free.fr/#06-11-2026</link>
@@ -15,8 +112,8 @@
 <description><![CDATA[<p id="06-11-2026"><b>06-11-2026</b></p>
 <p>Vu hier sur le blog de Hugging Face la sortie de <a href="https://huggingface.co/blog/phonon-tts">Phonon TTS</a>, un modèle open source de synthèse vocale développé par Gradium, capable de fonctionner directement sur un appareil sans connexion Internet. Compact (65 à 75 Mo), il prend en charge cinq langues, propose plus de 100 voix et permet le clonage vocal. Il se distingue par sa rapidité et ses excellents résultats dans les benchmarks de synthèse vocale.</p>
 <p>L'annonce m'émoustille car elle me rappelle mes essais au début de l'année de création d'un système conversationnel (STT > LLM > TTS) que j'avais appelé Voice2Voice et dont j'avais essentiellement décliné 2 versions :</p>
-<p>- une version avec Whisper local (STT) puis un modèle de Groq qui avait le double rôle de gérer la partie LLM et la sortie TTS ;</p>
-<p>- une version complètement offline avec Whisper local (STT), Ollama/gemma3:1b (LLM) et <a href="https://kyutai.org/blog/2026-01-13-pocket-tts/">Pocket-TTS</a>, tout juste sorti.</p>
+<p>• une version avec Whisper local (pywhispercpp) pour le STT, puis un modèle de Groq qui avait le double rôle de gérer la partie LLM et la sortie TTS ;</p>
+<p>• une version complètement offline avec Whisper local (STT), Ollama/gemma3:1b (LLM) et <a href="https://kyutai.org/blog/2026-01-13-pocket-tts/">Pocket-TTS</a>, tout juste sorti.</p>
 <p>Ces systèmes souffraient de latence du fait que les modèles TTS ont du mal à commencer à parler tant que le LLM n'a pas complètement fini de générer sa réponse, qui n'est donc pas (ou mal) streamée.</p>
 <p>Cette fois je demande à Deepseek de remplacer Pocket-TTS par <a href="https://huggingface.co/spaces/gradium/phonon">Phonon</a>, en gardant Groq comme LLM, ce qu'il fait assez facilement. Je teste et il n'y a quasiment plus de latence perceptible ! Certes, ce n'est pas "full-duplex", ni 100% local, mais c'est vraiment 100 fois mieux qu'il y a 10 mois. Et surtout, Phonon fonctionne sans devoir installer du lourd comme PyTorch etc.</p>
 <p>Prochaine étape : essayer de remplacer Whisper par <a href="https://cactuscompute.com/blog/whistle">Whistle</a> de Cactus Compute, dont j'ai parlé le 20 octobre. Whistle semble en effet être l'équivalent de Phonon pour le STT : petit et rapide.</p>]]></description>
@@ -393,7 +490,8 @@ Pin-Priority: -10</code></pre></p>]]></description>
 <guid isPermaLink="false">logbook-12-08-2026</guid>
 <pubDate>Wed, 12 Aug 2026 00:00:00 +0000</pubDate>
 <description><![CDATA[<p id="12-08-2026"><b>12-08-2026</b></p>
-<p>Sur les conseils d'Olivier, j'installe <a href="https://reasonix.io/">Reasonix</a>, un clanker plus ou moins autonome qui s'appuie nativement sur l'API et les modèles de DeepSeek. J'installe ensuite <a href="https://pi.dev/packages/pi-reasonix">un plugin de Reasonix</a> pour pi. Pas encore essayé.</p>]]></description>
+<p>Sur les conseils d'Olivier, j'installe <a href="https://reasonix.io/">Reasonix</a>, un clanker plus ou moins autonome qui s'appuie nativement sur l'API et les modèles de DeepSeek. J'installe ensuite <a href="https://pi.dev/packages/pi-reasonix">un plugin de Reasonix</a> pour pi. Pas encore essayé.</p>
+<p>EDIT (26-11-2026) : le développement de Reasonix <a href="https://github.com/esengine/deepseek-reasonix">semble avoir été abandonné</a> depuis le 12-11-2026.</p>]]></description>
 </item>
 
 <item>
@@ -1513,7 +1611,7 @@ git status</code></pre></p>]]></description>
 <pubDate>Sat, 03 Jan 2026 00:00:00 +0000</pubDate>
 <description><![CDATA[<p id="03-01-2026"><b>03-01-2026</b></p>
 <p>Je recommande chaudement la lecture de <a href="https://simonwillison.net/2025/Dec/31/the-year-in-llms/">The year in LLMs</a> de Simon Willison.</p>
-<p>Un truc qui passionne les foules est la génération d'images. Quand ChatGPT a ajouté cette fonctionnalité en mars dernier, elle a suscité la création de 100 millions de comptes en une semaine, avec un pic d'un million atteint en seulement une heure. Un peu triste quand même.</p>
+<p>Un truc qui passionne les foules est la génération d'images. Quand ChatGPT a ajouté cette fonctionnalité en mars dernier, elle a suscité la création de 100 millions de comptes en une semaine, avec un pic d'un million atteint en seulement une heure. Je trouve ça un peu triste.</p>
 <p>Idem avec l'énorme succès de Nano Banana chez Google, sorti en août. Ce qui me rassure presque, c'est qu'Anthropic reste en retrait de ces "frivolités" (qui n'en sont pas vraiment, je le concède) pour se concentrer sur des produits fiables pour développeurs. Leur victoire à eux, c'est Claude Code et pas des images de petits chats en guimauve ronronnant sur Mars.</p>
 <p>"Google’s biggest advantage lies under the hood. Almost every other AI lab trains with NVIDIA GPUs, which are sold at a margin that props up NVIDIA’s multi-trillion dollar valuation. Google use their own in-house hardware, TPUs, which they’ve demonstrated this year work exceptionally well for both training and inference of their models."<br>---<br>Je visionne <a href="https://www.youtube.com/watch?v=I6Bgu2QV1D4">ce tutoriel</a> mis en ligne il y a quelques jours par <a href="https://huggingface.co/">Hugging Face</a>, qui va clairement dans le sens d'une démocratisation du travail collaboratif sur Github. Je me dis qu'une telle vidéo appelant quasiment tout un chacun à réparer ou optimiser du code aurait été inconcevable il y a moins d'un an. C'est dire si les choses sont en train de changer.</p>]]></description>
 </item>
@@ -1526,7 +1624,7 @@ git status</code></pre></p>]]></description>
 <description><![CDATA[<p id="02-01-2026"><b>02-01-2026</b></p>
 <p>Je lis l'intégralité du <a href="https://mariozechner.at/posts/2025-11-30-pi-coding-agent/">billet de blog</a> de Mario Zechner dont je parlais hier. Il explique sa philosophie minimaliste (j'adore) et la manière de développer <a href="https://shittycodingagent.ai/">son outil d'agentic coding customisé</a>.</p>
 <p>Malgré certains passages très techniques, ce billet est vraiment passionnant et me permet de mieux comprendre le fonctionnement, les avantages et les limites des outils comme Claude Code.</p>
-<p>Mario insiste sur l'inutile complexité de certains de ces outils, qui se fait au détriment de la performance.</p>
+<p>Mario insiste sur l'inutile complexité de certains outils, qui se fait au détriment de la performance.</p>
 <p>"Over the past few months, Claude Code has turned into a spaceship with 80% of functionality I have no use for. The system prompt and tools also <a href="https://mariozechner.at/posts/2025-08-03-cchistory/">change on every release</a>, which breaks my workflows and changes model behavior. I hate that."</p>
 <p>Il explique que le prompt "système" de pi est très court. Tout est fait pour ne pas surcharger inutilement le contexte du modèle.</p>
 <p>"It turns out that all the frontier models have been RL-trained up the wazoo, so they inherently understand what a coding agent is. There does not appear to be a need for 10,000 tokens of system prompt. pi's system prompt and tool definitions together come in below 1000 tokens."</p>
@@ -1544,15 +1642,15 @@ git status</code></pre></p>]]></description>
 <guid isPermaLink="false">logbook-01-01-2026</guid>
 <pubDate>Thu, 01 Jan 2026 00:00:00 +0000</pubDate>
 <description><![CDATA[<p id="01-01-2026"><b>01-01-2026</b></p>
-<p>Journée riche en découvertes. Encore Armin Ronacher. Hier je regarde <a href="https://www.youtube.com/watch?v=ClTvgE-sFls">sa dernière vidéo</a> (à laquelle je ne comprends pas grand chose sur le moment) mais constate cependant que sa version de Claude Code affiche des infos en temps réel sur la session en cours (avec notamment le coût en dollars, la taille du contexte et le modèle utilisé) en bas de son terminal. Exemple :</p>
+<p>Journée riche en découvertes. Encore Armin Ronacher. Hier je regarde <a href="https://www.youtube.com/watch?v=ClTvgE-sFls">sa dernière vidéo</a> (à laquelle je ne comprends pas grand chose sur le moment) et constate que sa version de "Claude Code" affiche des infos en temps réel sur la session en cours (avec notamment le coût en dollars, la taille du contexte et le modèle utilisé) en bas de son terminal. Exemple :</p>
 <p><pre><code>↑94 ↓22k R783k W164k $1.178 22.2%/200k (auto) claude-sonnet-4-5</code></pre></p>
-<p>Je demande à Armin s'il utilise un outil spécifique pour cela et il me répond que ce qu'il utilise dans la vidéo n'est pas Claude Code comme je le croyais mais un autre outil qui s'appelle <a href="https://shittycodingagent.ai/">pi</a>. Je me dis que si Ronacher utilise ce truc, c'est que ça doit valoir le coup et je tente l'expérience.</p>
-<p>Je l'installe et lance une session avec Sonnet-4-5. C'est comme Claude Code en plus direct, genre "on arrête de tourner autour du pot". Si on essaie de résumer : outil minimaliste, avec une philosophie assumée. Quatre "tools" de base : read, write, edit, bash. Détecte les clés API présentes sur la machine et affiche les modèles correspondants. Mode YOLO par défaut. L'outil peut "sortir" du répertoire qui lui a été assigné et aller voir autour. C'est d'ailleurs ce qu'il fait dès le départ en "lisant" <code>Downloads/AGENTS.md</code>, un fichier qui ne lui était pas destiné.</p>
+<p>Dans les commentaires de la vidéo, je demande à Armin s'il utilise un outil spécifique pour cela et il me répond que ce qu'il utilise n'est pas Claude Code comme je le croyais mais un autre outil qui s'appelle <a href="https://shittycodingagent.ai/">pi</a>. Je me dis que si Ronacher utilise ce truc, c'est que ça doit valoir le coup et je tente l'expérience.</p>
+<p>Je l'installe et lance une session avec Sonnet-4-5. C'est comme Claude Code en plus direct, genre "on arrête de tourner autour du pot". Si on essaie de résumer : outil minimaliste, avec une philosophie assumée. Quatre outils principaux : read, write, edit, bash. Détecte les clés API présentes sur la machine et affiche les modèles correspondants. Mode YOLO par défaut. L'outil peut "sortir" du répertoire qui lui a été assigné et aller voir autour. C'est d'ailleurs ce qu'il fait dès le départ en "lisant" <code>Downloads/AGENTS.md</code>, un fichier qui ne lui était pas destiné.</p>
 <p>Autre fonctionnalité saillante, un mode d'auto-compactage de la fenêtre contextuelle activé par défaut. C'est super pratique, on n'est pas obligé de surveiller le contexte sans arrêt.</p>
 <p>Ce qui est différent : par défaut pas de MCP (les Skills sont encouragées à la place), pas de "sub-agents", pas de "plan mode", pas de listes de tâches (built-in to-dos). Explications sur <a href="https://mariozechner.at/posts/2025-11-30-pi-coding-agent/#toc_11">le blog du développeur</a>.</p>
-<p>Un truc super pratique : l'outil peut exporter nativement l'<a href="http://bytepacking.free.fr/files/pi-session-2026-01-01T16-54-52-265Z_4d40a505-9b5f-43eb-b7da-eacbe78fd6e1.html">ensemble de la session en HTML</a>, même si elle a été auto-compactée et que le début de la session n'est plus visible dans le terminal. Et le rendu du HTML est magnifique je trouve. Je suis conquis.</p>
+<p>Un truc super pratique : l'outil peut exporter nativement l'<a href="http://bytepacking.free.fr/files/pi-session-2026-01-01T16-54-52-265Z_4d40a505-9b5f-43eb-b7da-eacbe78fd6e1.html">ensemble de la session en HTML</a> même si elle a été auto-compactée et que le début de la session n'est plus visible dans le terminal. Et le rendu du HTML est magnifique je trouve. Je suis conquis.</p>
 <p>Cerise sur le gâteau : en cherchant le site de "pi", je tombe sur le blog d'Armin Ronacher, dont j'ignorais l'existence et que je conseille fortement. L'avant dernier billet, <a href="https://lucumr.pocoo.org/2025/12/22/a-year-of-vibes/">A year of vibes</a>, est un récapitulatif de cette année 2025 complètement dingue avec l'<a href="https://sebington.substack.com/p/antigravity">agentic coding</a> arrivant à maturité. Le dernier billet, <a href="https://lucumr.pocoo.org/2025/12/23/advent-of-slop/">Advent of Slop</a>, a été écrit par Claude à la demande de Ronacher (prompt complet et "disclaimer" à la fin).</p>
-<p>Enfin, une partie du blog est consacrée à des <a href="https://dark.ronacher.eu/">sujets plus sombres</a>, avec une esthétique (nuages "programmés" en perpétuels mouvements) très réussie je trouve. Ce mec a du talent.</p>]]></description>
+<p>Enfin, une partie du blog est consacrée à des <a href="https://dark.ronacher.eu/">sujets plus sombres</a>, avec une esthétique (nuages "programmés" en perpétuels mouvements) très réussie je trouve.</p>]]></description>
 </item>
 
 <item>
@@ -2733,7 +2831,7 @@ print(df.describe())</code></pre></p>
 <guid isPermaLink="false">logbook-27-09-2025</guid>
 <pubDate>Sat, 27 Sep 2025 00:00:00 +0000</pubDate>
 <description><![CDATA[<p id="27-09-2025"><b>27-09-2025</b></p>
-<p>Visionnage de vidéos YT :<br>- <a href="https://www.youtube.com/watch?v=0OUODPRgPl8">10+ tools to use ai in the terminal</a><br>- <a href="https://www.youtube.com/watch?v=rGz0r8VaYCc">LLMs on the Edge of the Scaling Laws</a> (Jodie Burchell)<br>- <a href="https://www.youtube.com/watch?v=iRqpsCHqLUI">LLMs for Devs: Model Selection, Hallucinations, Agents, AGI</a> (Jodie Burchell)</p>
+<p>Visionnage de vidéos YT :<br>• <a href="https://www.youtube.com/watch?v=0OUODPRgPl8">10+ tools to use ai in the terminal</a><br>• <a href="https://www.youtube.com/watch?v=rGz0r8VaYCc">LLMs on the Edge of the Scaling Laws</a> (Jodie Burchell)<br>• <a href="https://www.youtube.com/watch?v=iRqpsCHqLUI">LLMs for Devs: Model Selection, Hallucinations, Agents, AGI</a> (Jodie Burchell)</p>
 <p><a href="https://crawshaw.io/blog/programming-with-llms">Article très intéressant</a> de David Crawshaw sur la manière de programmer avec des LLM.</p>]]></description>
 </item>
 
