@@ -1416,11 +1416,11 @@ The "400 Incorrect role information" error typically occurs when a model receive
 </item>
 
 <item>
-<title>22-01-2026</title>
-<link>http://bytepacking.free.fr/#22-01-2026</link>
-<guid isPermaLink="false">logbook-22-01-2026</guid>
-<pubDate>Thu, 22 Jan 2026 00:00:00 +0000</pubDate>
-<description><![CDATA[<p id="22-01-2026"><b>22-01-2026</b></p>
+<title>23-01-2026</title>
+<link>http://bytepacking.free.fr/#23-01-2026</link>
+<guid isPermaLink="false">logbook-23-01-2026</guid>
+<pubDate>Fri, 23 Jan 2026 00:00:00 +0000</pubDate>
+<description><![CDATA[<p id="23-01-2026"><b>23-01-2026</b></p>
 <p>Le modèle <a href="https://huggingface.co/zai-org/GLM-4.7-Flash">zai-org/GLM-4.7-Flash</a> vient d'être mis à jour. Je tente de l'ajouter à la liste de modèles dans pi en utilisant Hugging Face (HF) Inference Providers. J'utilise les infos trouvées quand on clique sur "Deploy > Inference Providers" que je recopie dans <a href="https://github.com/badlogic/pi-mono/blob/main/packages/coding-agent/docs/models.md">un modèle de fichier JSON</a> propre à pi.</p>
 <p><pre><code>{
   "providers": {
@@ -2113,11 +2113,11 @@ Installed 54 packages in 12ms</code></pre></p>
 </item>
 
 <item>
-<title>21-10-2025</title>
-<link>http://bytepacking.free.fr/#21-10-2025</link>
-<guid isPermaLink="false">logbook-21-10-2025</guid>
-<pubDate>Tue, 21 Oct 2025 00:00:00 +0000</pubDate>
-<description><![CDATA[<p id="21-10-2025"><b>21-10-2025</b></p>
+<title>21-11-2025</title>
+<link>http://bytepacking.free.fr/#21-11-2025</link>
+<guid isPermaLink="false">logbook-21-11-2025</guid>
+<pubDate>Fri, 21 Nov 2025 00:00:00 +0000</pubDate>
+<description><![CDATA[<p id="21-11-2025"><b>21-11-2025</b></p>
 <p>Essai d'amélioration de l'outil décrit hier (baptisé "yt-first-video-search") avec Antigravity. L'idée est la suivante : utiliser <a href="https://github.com/TeamNewPipe/NewPipeExtractor.git">NewPipeExtractor</a> pour potentiellement améliorer yt-datetime-search. Je me dis que NewPipeExtractor, une bibliothèque très robuste écrite en Java, doit posséder des fonctionnalités intéressantes. Je demande à Antigravity d'analyser le code de ce dépôt et lui donne aussi 2 versions en Python de yt-datetime-search. Antigravity détecte plusieurs améliorations possibles. Je choisis la suivante :</p>
 <p><span class="code-box">L'objectif est d'améliorer yt-datetime-search en ajoutant un "parser" de dates relatives robuste, porté à partir du code source Java npext. Cela permettra au script d'analyser les chaînes de caractères "time ago" (par exemple, "2 days ago") lorsque l'horodatage exact est absent des métadonnées récupérées par yt-dlp.</span></p>
 <p>Antigravity fait un "Implementation Plan", que je valide et lui donne le feu vert. Il effectue les modifications, crée un fichier de test et produit un rapport ("Walkthrough") à la fin. Je n'ai plus qu'à tester pour voir si ça marche, et ça marche.</p>]]></description>
