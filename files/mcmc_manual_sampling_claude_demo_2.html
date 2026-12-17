@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Markov Chain Monte Carlo — Manual Sampling Demo</title>
+<style>
+  :root{
+    --bg: #000000;
+    --ink: #ffffff;
+    --curve: #ffffff;
+    --bar: rgba(180,180,180,0.55);
+    --bar-edge: rgba(220,220,220,0.9);
+    --dot: 91,141,238;
+    --dim: rgba(255,255,255,0.55);
+  }
+  html,body{
+    margin:0; padding:0; background:var(--bg); color:var(--ink);
+    font-family: Georgia, 'Times New Roman', serif;
+    height:100%; overflow:hidden;
+  }
+  #wrap{
+    display:flex; flex-direction:column; align-items:center;
+    height:100vh; box-sizing:border-box; padding: 28px 16px 18px;
+  }
+  h1{
+    font-weight:400; letter-spacing:0.5px; font-size: clamp(22px, 3.4vw, 34px);
+    margin: 0 0 6px 0; text-align:center;
+  }
+  #sub{
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--dim); font-size: 13px; margin-bottom: 10px; text-align:center;
+    max-width: 640px; line-height:1.5;
+  }
+  #stage{
+    position:relative; width:100%; max-width: 980px; flex:1; min-height:0;
+  }
+  canvas{
+    width:100%; height:100%; display:block; cursor: crosshair;
+  }
+  #controls{
+    display:flex; align-items:center; gap:10px; flex-wrap: wrap;
+    justify-content:center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 13px; color: var(--dim); margin-top: 10px;
+  }
+  button{
+    font-family: inherit; font-size: 13px; color: var(--ink);
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.25);
+    padding: 7px 14px; border-radius: 999px; cursor:pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+  button:hover:not(:disabled){ background: rgba(255,255,255,0.16); }
+  button:active:not(:disabled){ transform: scale(0.96); }
+  button:disabled{ opacity: 0.35; cursor: default; }
+  #startBtn{ background: rgba(91,141,238,0.28); border-color: rgba(120,165,255,0.55); }
+  #startBtn:hover:not(:disabled){ background: rgba(91,141,238,0.42); }
+  .divider{ width:1px; height:18px; background: rgba(255,255,255,0.18); margin: 0 2px; }
+  #maxWrap{ display:flex; align-items:center; gap:7px; }
+  #maxInput{
+    font-family: inherit; font-size: 13px; color: var(--ink);
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 6px; padding: 6px 8px; width: 68px;
+  }
+  #maxInput:focus{ outline: none; border-color: rgba(120,165,255,0.7); }
+  #count{ min-width: 108px; text-align:center; }
+  #count b{ color: var(--ink); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <h1>Markov Chain&nbsp;&nbsp;Monte Carlo</h1>
+  <div id="sub">Click anywhere along the axis to drop a sample yourself, or let the Markov chain generate samples on its own.<br>
+  Each new point is proposed near the last one, then accepted or rejected based on the density.</div>
+  <div id="stage"><canvas id="c"></canvas></div>
+  <div id="controls">
+    <div id="maxWrap">
+      <label for="maxInput">max points</label>
+      <input type="number" id="maxInput" value="150" min="1" max="3000" step="1">
+    </div>
+    <div class="divider"></div>
+    <button id="startBtn">▶ Start</button>
+    <button id="pauseBtn" disabled>⏸ Pause</button>
+    <button id="stopBtn" disabled>⏹ Stop</button>
+    <div class="divider"></div>
+    <button id="resetBtn">↺ Reset</button>
+    <span id="count">samples: <b id="n">0</b> / <b id="nmax">150</b></span>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const stage = document.getElementById('stage');
+const nEl = document.getElementById('n');
+
+let W=0, H=0, DPR=1;
+function resize(){
+  DPR = window.devicePixelRatio || 1;
+  const r = stage.getBoundingClientRect();
+  W = r.width; H = r.height;
+  canvas.width = Math.round(W*DPR);
+  canvas.height = Math.round(H*DPR);
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+}
+window.addEventListener('resize', resize);
+resize();
+
+// ---- target density: mixture of two gaussians (matches the bimodal shape in the video) ----
+function gauss(x,mu,sigma){
+  const z = (x-mu)/sigma;
+  return Math.exp(-0.5*z*z);
+}
+function density(x){
+  return 0.40*gauss(x,0.27,0.085) + 0.78*gauss(x,0.685,0.075);
+}
+// precompute max for scaling the curve
+let DMAX = 0;
+for(let i=0;i<=400;i++){ DMAX = Math.max(DMAX, density(i/400)); }
+
+// layout: plot occupies horizontal margin..W-margin, axis near bottom
+const MARGIN = 0.06; // fraction of width
+function plotX(xNorm){ return W*MARGIN + xNorm*W*(1-2*MARGIN); }
+function invPlotX(px){ return (px - W*MARGIN) / (W*(1-2*MARGIN)); }
+
+function axisY(){ return H*0.86; }
+function curveTop(){ return H*0.12; }
+
+// ---- state ----
+let samples = []; // {x, t (creation time), jitter}
+const NUM_BINS = 11;
+let bins = new Array(NUM_BINS).fill(0);
+const PX_PER_SAMPLE = 0; // computed dynamically below
+
+function binIndex(xNorm){
+  let i = Math.floor(xNorm*NUM_BINS);
+  if(i<0) i=0; if(i>NUM_BINS-1) i=NUM_BINS-1;
+  return i;
+}
+
+function addSample(xNorm, prevXNorm){
+  xNorm = Math.min(0.998, Math.max(0.002, xNorm));
+  samples.push({
+    x:xNorm,
+    prevX: (prevXNorm===undefined || prevXNorm===null) ? null : prevXNorm,
+    t: performance.now(),
+    jitter: (Math.random()*2-1)
+  });
+  bins[binIndex(xNorm)] += 1;
+  nEl.textContent = samples.length;
+}
+
+function reset(){
+  stopGeneration();
+  samples = [];
+  bins = new Array(NUM_BINS).fill(0);
+  nEl.textContent = 0;
+  chainCur = null;
+}
+
+document.getElementById('resetBtn').addEventListener('click', reset);
+
+// ---- MCMC auto-generation: Start / Pause / Stop, capped at a user-set max ----
+const startBtn = document.getElementById('startBtn');
+const pauseBtn = document.getElementById('pauseBtn');
+const stopBtn  = document.getElementById('stopBtn');
+const maxInput = document.getElementById('maxInput');
+const nmaxEl   = document.getElementById('nmax');
+
+let genState = 'idle'; // 'idle' | 'running' | 'paused'
+let genInterval = null;
+let chainCur = null;   // current position of the Markov chain (null = not yet started)
+let maxPoints = parseInt(maxInput.value, 10) || 150;
+nmaxEl.textContent = maxPoints;
+
+function clampX(x){ return Math.min(0.998, Math.max(0.002, x)); }
+
+function updateButtons(){
+  const reachedMax = samples.length >= maxPoints;
+  startBtn.disabled = genState==='running' || reachedMax;
+  pauseBtn.disabled = genState!=='running';
+  stopBtn.disabled  = genState==='idle';
+}
+
+function mcmcStep(){
+  if(samples.length >= maxPoints){ stopGeneration(); return; }
+  if(chainCur === null) chainCur = Math.random();
+  const prev = chainCur;
+  const proposal = clampX(chainCur + (Math.random()*2-1)*0.12); // Gaussian-ish local proposal
+  const pCur = density(chainCur), pProp = density(proposal);
+  const accept = (pProp >= pCur) ? true : (Math.random() < (pProp/pCur));
+  if(accept) chainCur = proposal;
+  addSample(chainCur, prev);
+  if(samples.length >= maxPoints){ stopGeneration(); }
+}
+
+function startGeneration(){
+  if(genState==='running') return;
+  if(samples.length >= maxPoints) return;
+  genState = 'running';
+  genInterval = setInterval(mcmcStep, 90);
+  updateButtons();
+}
+function pauseGeneration(){
+  if(genState!=='running') return;
+  clearInterval(genInterval); genInterval = null;
+  genState = 'paused';
+  updateButtons();
+}
+function stopGeneration(){
+  clearInterval(genInterval); genInterval = null;
+  genState = 'idle';
+  chainCur = null; // next Start begins a fresh chain from a new random point
+  updateButtons();
+}
+
+startBtn.addEventListener('click', startGeneration);
+pauseBtn.addEventListener('click', pauseGeneration);
+stopBtn.addEventListener('click', stopGeneration);
+
+maxInput.addEventListener('change', ()=>{
+  let v = parseInt(maxInput.value, 10);
+  if(!Number.isFinite(v) || v < 1) v = 1;
+  if(v > 3000) v = 3000;
+  maxInput.value = v;
+  maxPoints = v;
+  nmaxEl.textContent = maxPoints;
+  if(samples.length >= maxPoints) stopGeneration();
+  updateButtons();
+});
+
+updateButtons();
+
+canvas.addEventListener('click', (e)=>{
+  const r = canvas.getBoundingClientRect();
+  const px = e.clientX - r.left;
+  const xNorm = invPlotX(px);
+  if(xNorm < -0.03 || xNorm > 1.03) return;
+  addSample(xNorm);
+});
+
+// ---- render loop ----
+function drawCurve(){
+  const N = 300;
+  ctx.beginPath();
+  for(let i=0;i<=N;i++){
+    const xn = i/N;
+    const d = density(xn)/DMAX;
+    const px = plotX(xn);
+    const py = axisY() - d*(axisY()-curveTop());
+    if(i===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+  }
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 2;
+  ctx.lineJoin='round';
+  ctx.stroke();
+}
+
+function drawAxis(){
+  ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(plotX(0), axisY());
+  ctx.lineTo(plotX(1), axisY());
+  ctx.stroke();
+}
+
+function drawHistogram(){
+  const maxCount = Math.max(1, ...bins);
+  const barAreaTop = curveTop();
+  const barAreaBottom = axisY();
+  // scale bars similarly to the curve: grows toward the same visual ceiling as sample count builds
+  const scale = Math.min(1, 6/maxCount + 0.0); // subtle easing so bars don't hit ceiling too fast early on
+  const targetMax = (barAreaBottom-barAreaTop)*0.92;
+  for(let i=0;i<NUM_BINS;i++){
+    const x0 = plotX(i/NUM_BINS);
+    const x1 = plotX((i+1)/NUM_BINS);
+    const h = maxCount>0 ? (bins[i]/maxCount)*targetMax : 0;
+    if(bins[i]===0) continue;
+    ctx.fillStyle = 'rgba(160,160,160,0.5)';
+    ctx.strokeStyle = 'rgba(225,225,225,0.85)';
+    ctx.lineWidth = 1;
+    const y = barAreaBottom - h;
+    ctx.fillRect(x0+1, y, (x1-x0)-2, h);
+    ctx.strokeRect(x0+1, y, (x1-x0)-2, h);
+  }
+}
+
+function drawChainTrail(now){
+  ctx.lineWidth = 1.25;
+  for(const s of samples){
+    if(s.prevX === null) continue;
+    const age = now - s.t;
+    const pop = Math.min(1, age/220);
+    const fade = Math.max(0, 1 - age/1600); // trail fades out after ~1.6s
+    if(fade <= 0) continue;
+    const x0 = plotX(s.prevX), x1 = plotX(s.x);
+    const y = axisY();
+    const dist = Math.abs(x1-x0);
+    const arc = Math.min(34, dist*0.5);
+    ctx.strokeStyle = `rgba(120,165,255,${0.35*fade*pop})`;
+    ctx.beginPath();
+    ctx.moveTo(x0,y);
+    ctx.quadraticCurveTo((x0+x1)/2, y-arc, x1, y);
+    ctx.stroke();
+  }
+}
+
+function drawSamples(now){
+  for(const s of samples){
+    const px = plotX(s.x);
+    const age = now - s.t;
+    const pop = Math.min(1, age/220); // small pop-in animation
+    const r = 7*pop;
+    const jitterY = s.jitter*5;
+    const py = axisY() + jitterY*0.4;
+    const grad = ctx.createRadialGradient(px,py,0,px,py,r*1.8);
+    grad.addColorStop(0, `rgba(91,141,238,${0.85*pop})`);
+    grad.addColorStop(1, `rgba(91,141,238,0)`);
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(px,py,r*1.8,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.fillStyle = `rgba(120,165,255,${0.9*pop})`;
+    ctx.beginPath();
+    ctx.arc(px,py,r,0,Math.PI*2);
+    ctx.fill();
+  }
+}
+
+function frame(){
+  const now = performance.now();
+  ctx.clearRect(0,0,W,H);
+  drawHistogram();
+  drawCurve();
+  drawAxis();
+  drawChainTrail(now);
+  drawSamples(now);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
