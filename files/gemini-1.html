@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>2D MCMC Interactive Widget</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #121212;
+      color: #e0e0e0;
+      margin: 20px;
+    }
+    canvas {
+      border: 1px solid #333;
+      border-radius: 8px;
+      cursor: crosshair;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+    .controls {
+      margin-top: 15px;
+      display: flex;
+      gap: 15px;
+    }
+    button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      background: #3b82f6;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background: #2563eb; }
+  </style>
+</head>
+<body>
+
+  <h2>Interactive 2D MCMC Sampler</h2>
+  <canvas id="mcmcCanvas" width="600" height="600"></canvas>
+  
+  <div class="controls">
+    <button id="btnStep">Step MCMC</button>
+    <button id="btnAuto">Start Auto Sampler</button>
+    <button id="btnClear">Clear Samples</button>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('mcmcCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const width = canvas.width;
+    const height = canvas.height;
+
+    // Target distribution: Mixture of Gaussians in Canvas coordinates
+    function targetDensity(x, y) {
+      // Mode 1
+      const dx1 = x - 200, dy1 = y - 200;
+      const g1 = Math.exp(-(dx1*dx1 + dy1*dy1) / (2 * 50 * 50));
+
+      // Mode 2
+      const dx2 = x - 400, dy2 = y - 400;
+      const g2 = Math.exp(-(dx2*dx2 + dy2*dy2) / (2 * 70 * 70));
+
+      return 0.4 * g1 + 0.6 * g2;
+    }
+
+    // State
+    let samples = [];
+    let currentPoint = { x: 300, y: 300 };
+    let proposalStd = 35; // Proposal step size in pixels
+    let autoInterval = null;
+
+    // Draw background contour/density heat grid
+    function drawBackground() {
+      const imgData = ctx.createImageData(width, height);
+      for (let y = 0; y < height; y += 2) {
+        for (let x = 0; x < width; x += 2) {
+          const val = targetDensity(x, y);
+          const alpha = Math.floor(val * 255);
+          
+          for (let dy = 0; dy < 2; dy++) {
+            for (let dx = 0; dx < 2; dx++) {
+              const index = 4 * ((y + dy) * width + (x + dx));
+              imgData.data[index + 0] = 30;                 // Red
+              imgData.data[index + 1] = 144 + val * 100;    // Green
+              imgData.data[index + 2] = 255;                // Blue
+              imgData.data[index + 3] = Math.min(alpha * 1.5, 180); // Alpha
+            }
+          }
+        }
+      }
+      ctx.putImageData(imgData, 0, 0);
+    }
+
+    function render() {
+      drawBackground();
+
+      // Render collected MCMC samples
+      ctx.fillStyle = 'rgba(255, 99, 132, 0.6)';
+      samples.forEach(pt => {
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 3, 0, 2 * Math.PI);
+        ctx.fill();
+      });
+
+      // Render current state
+      ctx.fillStyle = '#00ffcc';
+      ctx.beginPath();
+      ctx.arc(currentPoint.x, currentPoint.y, 6, 0, 2 * Math.PI);
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    // Box-Muller transform for Gaussian random variable
+    function gaussianRandom(mean = 0, stdev = 1) {
+      const u1 = 1 - Math.random();
+      const u2 = 1 - Math.random();
+      const randStdNormal = Math.sqrt(-2.0 * Math.log(u1)) * Math.sin(2.0 * Math.PI * u2);
+      return mean + randStdNormal * stdev;
+    }
+
+    // MCMC Step
+    function mcmcStep() {
+      const proposalX = gaussianRandom(currentPoint.x, proposalStd);
+      const proposalY = gaussianRandom(currentPoint.y, proposalStd);
+
+      // Bounds checking
+      if (proposalX < 0 || proposalX > width || proposalY < 0 || proposalY > height) return;
+
+      const pCurrent = targetDensity(currentPoint.x, currentPoint.y);
+      const pProposal = targetDensity(proposalX, proposalY);
+
+      const acceptanceRatio = Math.min(1.0, pProposal / pCurrent);
+
+      if (Math.random() < acceptanceRatio) {
+        currentPoint = { x: proposalX, y: proposalY };
+      }
+
+      samples.push({ ...currentPoint });
+      render();
+    }
+
+    // User manual sample placement on canvas click
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      currentPoint = {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top
+      };
+      samples.push({ ...currentPoint });
+      render();
+    });
+
+    document.getElementById('btnStep').addEventListener('click', mcmcStep);
+    document.getElementById('btnClear').addEventListener('click', () => {
+      samples = [];
+      render();
+    });
+
+    document.getElementById('btnAuto').addEventListener('click', (e) => {
+      if (autoInterval) {
+        clearInterval(autoInterval);
+        autoInterval = null;
+        e.target.innerText = 'Start Auto Sampler';
+      } else {
+        autoInterval = setInterval(mcmcStep, 30);
+        e.target.innerText = 'Pause Auto Sampler';
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
