@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signal &amp; Noise — A Bayesian Coin Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14161c;
+    --ink-2:#1b1e26;
+    --paper:#edeae2;
+    --muted:#8b90a0;
+    --amber:#e3a33e;
+    --teal:#4fa69c;
+    --line:#2b2f3a;
+    --radius:2px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    padding:32px 24px 64px;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:1040px;margin:0 auto;}
+
+  /* header */
+  header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:16px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:20px;
+    margin-bottom:28px;
+  }
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(28px,4vw,40px);
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  h1 em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--amber);
+  }
+  .subtitle{
+    color:var(--muted);
+    font-size:14px;
+    max-width:44ch;
+    margin-top:6px;
+    line-height:1.5;
+  }
+  .trial-count{
+    font-family:'IBM Plex Mono',monospace;
+    text-align:right;
+  }
+  .trial-count .num{
+    font-size:34px;
+    font-weight:600;
+    color:var(--paper);
+    line-height:1;
+  }
+  .trial-count .lbl{
+    font-size:11px;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+  }
+
+  /* layout */
+  .grid{
+    display:grid;
+    grid-template-columns:260px minmax(0,1fr);
+    gap:28px;
+  }
+  @media (max-width:760px){
+    .grid{grid-template-columns:1fr;}
+  }
+
+  /* control panel */
+  .panel{
+    background:var(--ink-2);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px;
+  }
+  .panel h2{
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--muted);
+    margin:0 0 14px;
+    font-weight:600;
+  }
+  .field{margin-bottom:18px;}
+  .field label{
+    display:block;
+    font-size:13px;
+    margin-bottom:8px;
+    color:var(--paper);
+  }
+  .coin-choice{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .coin-choice button{
+    text-align:left;
+    background:transparent;
+    border:1px solid var(--line);
+    color:var(--paper);
+    padding:10px 12px;
+    border-radius:var(--radius);
+    font-family:'Inter',sans-serif;
+    font-size:13px;
+    cursor:pointer;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .coin-choice button .p{
+    display:block;
+    font-family:'IBM Plex Mono',monospace;
+    color:var(--muted);
+    font-size:11px;
+    margin-top:2px;
+  }
+  .coin-choice button.active{
+    border-color:var(--amber);
+    background:rgba(227,163,62,0.08);
+  }
+  .coin-choice button.active .p{color:var(--amber);}
+  .coin-choice button:hover{border-color:#454b5a;}
+
+  input[type=range]{
+    width:100%;
+    accent-color:var(--amber);
+  }
+  .rangeval{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--muted);
+  }
+
+  .actions{display:flex;flex-direction:column;gap:10px;margin-top:22px;}
+  button.primary, button.ghost{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:13px;
+    padding:11px 14px;
+    border-radius:var(--radius);
+    cursor:pointer;
+    border:1px solid transparent;
+  }
+  button.primary{
+    background:var(--amber);
+    color:#1a1305;
+    border-color:var(--amber);
+  }
+  button.primary.running{
+    background:transparent;
+    color:var(--amber);
+    border-color:var(--amber);
+  }
+  button.ghost{
+    background:transparent;
+    color:var(--muted);
+    border-color:var(--line);
+  }
+  button.ghost:hover{color:var(--paper);border-color:#454b5a;}
+  button:focus-visible, .coin-choice button:focus-visible{
+    outline:2px solid var(--teal);
+    outline-offset:2px;
+  }
+
+  /* right column */
+  .stage{display:flex;flex-direction:column;gap:20px;min-width:0;}
+
+  .meters{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+  }
+  .meter{
+    background:var(--ink-2);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px 18px;
+  }
+  .meter .top{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom:10px;
+  }
+  .meter .name{font-size:13px;color:var(--paper);}
+  .meter .name span{color:var(--muted);font-size:11px;display:block;margin-top:2px;}
+  .meter .value{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:22px;
+    font-weight:600;
+  }
+  .bar-track{
+    height:6px;
+    background:#0f1116;
+    border-radius:3px;
+    overflow:hidden;
+  }
+  .bar-fill{
+    height:100%;
+    width:50%;
+    transition:width .25s cubic-bezier(.4,0,.2,1);
+  }
+  .meter.h1 .value{color:var(--teal);}
+  .meter.h1 .bar-fill{background:var(--teal);}
+  .meter.h2 .value{color:var(--amber);}
+  .meter.h2 .bar-fill{background:var(--amber);}
+
+  .chart-card{
+    background:var(--ink-2);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px 18px 10px;
+    min-width:0;
+  }
+  .chart-card .top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:8px;
+  }
+  .chart-card h2{
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--muted);
+    margin:0;
+    font-weight:600;
+  }
+  .legend{display:flex;gap:16px;font-size:11px;color:var(--muted);font-family:'IBM Plex Mono',monospace;}
+  .legend span{display:inline-flex;align-items:center;gap:6px;}
+  .legend i{width:10px;height:2px;display:inline-block;}
+  .legend i.h1{background:var(--teal);}
+  .legend i.h2{background:var(--amber);}
+  canvas{display:block;width:100%;height:220px;}
+
+  /* ticker */
+  .ticker-card{
+    background:var(--ink-2);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:14px 18px;
+    min-width:0;
+  }
+  .ticker-card h2{
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--muted);
+    margin:0 0 10px;
+    font-weight:600;
+  }
+  .tape{
+    display:flex;
+    gap:6px;
+    overflow-x:auto;
+    padding-bottom:4px;
+    font-family:'IBM Plex Mono',monospace;
+    width:100%;
+    min-width:0;
+  }
+  .tape::-webkit-scrollbar{height:5px;}
+  .tape::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px;}
+  .tape .chip{
+    flex:0 0 auto;
+    width:26px;
+    height:26px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+    font-weight:600;
+    border-radius:50%;
+    border:1px solid var(--line);
+  }
+  .tape .chip.H{color:var(--amber);border-color:var(--amber);}
+  .tape .chip.T{color:var(--teal);border-color:var(--teal);}
+  .tape-empty{color:var(--muted);font-size:12px;font-family:'IBM Plex Mono',monospace;}
+
+  footer{
+    margin-top:28px;
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.6;
+    border-top:1px solid var(--line);
+    padding-top:16px;
+  }
+  footer code{
+    font-family:'IBM Plex Mono',monospace;
+    background:var(--ink-2);
+    padding:1px 5px;
+    border-radius:2px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .bar-fill{transition:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <h1>Signal &amp; <em>Noise</em></h1>
+      <div class="subtitle">Two hypotheses, one coin. Watch belief converge as evidence accumulates, flip by flip.</div>
+    </div>
+    <div class="trial-count">
+      <div class="num" id="trialCount">0</div>
+      <div class="lbl">flips observed</div>
+    </div>
+  </header>
+
+  <div class="grid">
+
+    <!-- control panel -->
+    <div class="panel">
+      <h2>The coin in play</h2>
+      <div class="field">
+        <div class="coin-choice" id="coinChoice">
+          <button data-p="0.5" class="active">
+            Fair coin
+            <span class="p">P(Heads) = 0.50 — true</span>
+          </button>
+          <button data-p="0.7">
+            Biased coin
+            <span class="p">P(Heads) = 0.70 — true</span>
+          </button>
+        </div>
+      </div>
+
+      <h2>Speed</h2>
+      <div class="field">
+        <label for="speed">Auto-run rate — <span class="rangeval" id="speedVal">5 / sec</span></label>
+        <input type="range" id="speed" min="1" max="20" value="5">
+      </div>
+
+      <div class="actions">
+        <button class="primary" id="runBtn">Start auto-run</button>
+        <button class="ghost" id="stepBtn">Flip once</button>
+        <button class="ghost" id="resetBtn">Reset</button>
+      </div>
+    </div>
+
+    <!-- stage -->
+    <div class="stage">
+
+      <div class="meters">
+        <div class="meter h1">
+          <div class="top">
+            <div class="name">H₁ — fair<span>models P(Heads) = 0.5</span></div>
+            <div class="value" id="ph1val">0.500</div>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="ph1bar"></div></div>
+        </div>
+        <div class="meter h2">
+          <div class="top">
+            <div class="name">H₂ — biased<span>models P(Heads) = 0.7</span></div>
+            <div class="value" id="ph2val">0.500</div>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="ph2bar"></div></div>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="top">
+          <h2>Posterior probability over time</h2>
+          <div class="legend">
+            <span><i class="h1"></i> P(H₁ | data)</span>
+            <span><i class="h2"></i> P(H₂ | data)</span>
+          </div>
+        </div>
+        <canvas id="chart"></canvas>
+      </div>
+
+      <div class="ticker-card">
+        <h2>Flip tape</h2>
+        <div class="tape" id="tape"><span class="tape-empty">No flips yet — start the coin to begin recording.</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    Each flip is drawn from the true coin above (independent of what the model believes). After every flip, both hypotheses' posteriors are recomputed with Bayes' theorem: <code>P(H|D) = P(D|H)·P(H) / P(D)</code>, using the previous posterior as the new prior. The model always assumes P(Heads) is either exactly 0.5 or exactly 0.7 — it never gets to see which coin is actually being flipped.
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  // ---- model state ----
+  let trueP = 0.5;          // true P(heads) of the coin being flipped
+  const H1_P = 0.5, H2_P = 0.7;   // fixed hypothesis models
+  let priorH1 = 0.5, priorH2 = 0.5;
+  let history = [];         // {t, h1, h2}
+  let flips = [];           // 'H' / 'T'
+  let running = false;
+  let timer = null;
+
+  // ---- elements ----
+  const trialCountEl = document.getElementById('trialCount');
+  const ph1val = document.getElementById('ph1val');
+  const ph2val = document.getElementById('ph2val');
+  const ph1bar = document.getElementById('ph1bar');
+  const ph2bar = document.getElementById('ph2bar');
+  const tape = document.getElementById('tape');
+  const runBtn = document.getElementById('runBtn');
+  const stepBtn = document.getElementById('stepBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const speedInput = document.getElementById('speed');
+  const speedVal = document.getElementById('speedVal');
+  const coinButtons = document.querySelectorAll('#coinChoice button');
+  const canvas = document.getElementById('chart');
+  const ctx = canvas.getContext('2d');
+
+  // ---- coin selection ----
+  coinButtons.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      coinButtons.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      trueP = parseFloat(btn.dataset.p);
+      resetState();
+    });
+  });
+
+  speedInput.addEventListener('input', ()=>{
+    speedVal.textContent = speedInput.value + ' / sec';
+    if(running){ stopAuto(); startAuto(); }
+  });
+
+  function likelihood(data, p){
+    return data === 'H' ? p : (1 - p);
+  }
+
+  function flipOnce(){
+    const isHeads = Math.random() < trueP;
+    const data = isHeads ? 'H' : 'T';
+
+    const lh1 = likelihood(data, H1_P);
+    const lh2 = likelihood(data, H2_P);
+    const evidence = lh1 * priorH1 + lh2 * priorH2;
+    const postH1 = (lh1 * priorH1) / evidence;
+    const postH2 = (lh2 * priorH2) / evidence;
+
+    priorH1 = postH1;
+    priorH2 = postH2;
+
+    flips.push(data);
+    history.push({t: history.length + 1, h1: postH1, h2: postH2});
+
+    render();
+  }
+
+  function render(){
+    trialCountEl.textContent = history.length;
+    ph1val.textContent = priorH1.toFixed(3);
+    ph2val.textContent = priorH2.toFixed(3);
+    ph1bar.style.width = (priorH1*100).toFixed(1) + '%';
+    ph2bar.style.width = (priorH2*100).toFixed(1) + '%';
+    renderTape();
+    renderChart();
+  }
+
+  function renderTape(){
+    if(flips.length === 0){
+      tape.innerHTML = '<span class="tape-empty">No flips yet — start the coin to begin recording.</span>';
+      return;
+    }
+    const recent = flips.slice(-60);
+    tape.innerHTML = recent.map(f=>`<span class="chip ${f}">${f}</span>`).join('');
+    tape.scrollLeft = tape.scrollWidth;
+  }
+
+  function resizeCanvas(){
+    const rect = canvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+
+  function renderChart(){
+    const rect = canvas.getBoundingClientRect();
+    const w = rect.width, h = rect.height;
+    ctx.clearRect(0,0,w,h);
+
+    const padL = 34, padR = 8, padT = 10, padB = 20;
+    const plotW = w - padL - padR;
+    const plotH = h - padT - padB;
+
+    // gridlines + y labels
+    ctx.strokeStyle = 'rgba(139,144,160,0.15)';
+    ctx.fillStyle = '#8b90a0';
+    ctx.font = '10px IBM Plex Mono, monospace';
+    ctx.lineWidth = 1;
+    [0,0.25,0.5,0.75,1].forEach(v=>{
+      const y = padT + plotH * (1 - v);
+      ctx.beginPath();
+      ctx.moveTo(padL, y);
+      ctx.lineTo(w - padR, y);
+      ctx.stroke();
+      ctx.fillText(v.toFixed(2), 2, y + 3);
+    });
+
+    if(history.length < 2){
+      ctx.fillStyle = '#8b90a0';
+      ctx.font = '12px Inter, sans-serif';
+      ctx.fillText('Flip the coin to start plotting posteriors…', padL, padT + plotH/2);
+      return;
+    }
+
+    const n = history.length;
+    const xStep = plotW / (n - 1);
+
+    function drawLine(key, color){
+      ctx.beginPath();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      history.forEach((pt,i)=>{
+        const x = padL + i * xStep;
+        const y = padT + plotH * (1 - pt[key]);
+        if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      });
+      ctx.stroke();
+    }
+    drawLine('h1', '#4fa69c');
+    drawLine('h2', '#e3a33e');
+  }
+
+  function startAuto(){
+    running = true;
+    runBtn.textContent = 'Stop auto-run';
+    runBtn.classList.add('running');
+    const rate = parseInt(speedInput.value, 10);
+    timer = setInterval(flipOnce, 1000 / rate);
+  }
+  function stopAuto(){
+    running = false;
+    runBtn.textContent = 'Start auto-run';
+    runBtn.classList.remove('running');
+    clearInterval(timer);
+  }
+
+  runBtn.addEventListener('click', ()=>{
+    running ? stopAuto() : startAuto();
+  });
+  stepBtn.addEventListener('click', ()=>{
+    if(running) stopAuto();
+    flipOnce();
+  });
+  resetBtn.addEventListener('click', resetState);
+
+  function resetState(){
+    if(running) stopAuto();
+    priorH1 = 0.5; priorH2 = 0.5;
+    history = []; flips = [];
+    render();
+  }
+
+  window.addEventListener('resize', ()=>{ resizeCanvas(); renderChart(); });
+
+  resizeCanvas();
+  render();
+})();
+</script>
+</body>
+</html>
