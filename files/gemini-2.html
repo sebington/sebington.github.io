@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MCMC Thin Vertical Bars</title>
+  <style>
+    body {
+      background-color: #0b0f19;
+      color: #f3f4f6;
+      font-family: monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 30px;
+    }
+    canvas {
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      background: #0f172a;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <h2>MCMC Sample Bars Under Density Curve</h2>
+  <canvas id="mcmcCanvas" width="800" height="400"></canvas>
+
+  <script>
+    const canvas = document.getElementById('mcmcCanvas');
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width;
+    const H = canvas.height;
+    const margin = 50;
+
+    // Target density function (Bimodal)
+    function pdf(x) {
+      const g1 = 0.8 * Math.exp(-Math.pow(x - 250, 2) / (2 * 35 * 35));
+      const g2 = 0.65 * Math.exp(-Math.pow(x - 550, 2) / (2 * 45 * 45));
+      return g1 + g2;
+    }
+
+    // Convert PDF value to canvas Y coordinate
+    function getY(val) {
+      return (H - margin) - val * (H - 2 * margin);
+    }
+
+    // Number of thin vertical bins across the x-axis
+    const numBins = 70;
+    const binWidth = (W - 2 * margin) / numBins;
+    const binCounts = new Array(numBins).fill(0);
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+
+      // 1. Draw Axes
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(margin, H - margin);
+      ctx.lineTo(W - margin, H - margin);
+      ctx.stroke();
+
+      // 2. Draw Thin Vertical Rectangles under the curve
+      for (let i = 0; i < numBins; i++) {
+        const x = margin + i * binWidth;
+        const targetHeight = pdf(x + binWidth / 2);
+        
+        // Bar height based on sample accumulation (scaled to PDF)
+        const currentVal = Math.min(targetHeight, binCounts[i] * 0.05);
+        const yTop = getY(currentVal);
+        const barHeight = (H - margin) - yTop;
+
+        if (barHeight > 0) {
+          // Fill rectangle
+          ctx.fillStyle = 'rgba(74, 222, 128, 0.35)';
+          ctx.fillRect(x + 1, yTop, binWidth - 2, barHeight);
+
+          // Outline rectangle
+          ctx.strokeStyle = 'rgba(74, 222, 128, 0.8)';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(x + 1, yTop, binWidth - 2, barHeight);
+        }
+      }
+
+      // 3. Draw Target PDF Blue Line
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (let px = margin; px <= W - margin; px += 2) {
+        const py = getY(pdf(px));
+        if (px === margin) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    }
+
+    // Simulate adding samples over time
+    setInterval(() => {
+      // Pick random bin based on target PDF frequency
+      const binIdx = Math.floor(Math.random() * numBins);
+      const binX = margin + binIdx * binWidth;
+      
+      if (Math.random() < pdf(binX)) {
+        binCounts[binIdx] += 1;
+        draw();
+      }
+    }, 20);
+
+    draw();
+  </script>
+</body>
+</html>
