@@ -5,15 +5,25 @@
 <link>http://bytepacking.free.fr/</link>
 <description>Carnet de notes d'un traducteur passionné d'IA</description>
 <language>fr</language>
-<lastBuildDate>Sun, 13 Dec 2026 00:00:00 +0000</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 00:00:00 +0000</lastBuildDate>
 <atom:link href="http://bytepacking.free.fr/feed.xml" rel="self" type="application/rss+xml" />
+<item>
+<title>14-12-2026</title>
+<link>http://bytepacking.free.fr/#14-12-2026</link>
+<guid isPermaLink="false">logbook-14-12-2026</guid>
+<pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+<description><![CDATA[<p id="14-12-2026"><b>14-12-2026</b></p>
+<p>Ce soir je découvre qu'on peut installer plusieurs distributions Linux côte à côte dans WSL. Je fais l'essai d'installer Arch. Bon, il faut tout configurer à la main, mais c'est comme ça qu'on apprend. Dans PowerShell je tape <code>wsl --install archlinux</code>, puis je lance Arch : <code>wsl -d archlinux</code> et fais une mise à jour du système : <code>pacman -Syu</code>.</p>
+<p>Je dois ensuite créer un utilisateur et un mot de passe car je suis root par défaut : je demande à Claude de me guider pas à pas. En 30 min environ j'ai un système basique prêt à l'emploi avec yay installé. Puis j'installe Pi et configure DeepSeek. Cette fois, Pi me propose d'entrer la clé API dans son système au lieu de la mettre dans .bashrc comme je l'ai toujours fait. Il faut sortir des habitudes.<br>---<br>Olivier m'informe de la sortie de <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214">DeepSeek-V4.1-Flash-1214</a>.<br>---<br>Ce matin je reçois un message promotionnel de <a href="https://gradium.ai/">Gradium</a> dans lequel on me dit que je suis l'un des premiers à avoir téléchargé <a href="https://huggingface.co/collections/gradium/phonon">phonon</a>, qui comptabilise désormais plus d'un million de téléchargements. Gradium a ajouté 10 langues supplémentaires à la nouvelle version du modèle. On peut le tester dans un navigateur via <a href="https://gradium-phonon.static.hf.space/index.html">ce lien</a>.</p>]]></description>
+</item>
+
 <item>
 <title>13-12-2026</title>
 <link>http://bytepacking.free.fr/#13-12-2026</link>
 <guid isPermaLink="false">logbook-13-12-2026</guid>
 <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
 <description><![CDATA[<p id="13-12-2026"><b>13-12-2026</b></p>
-<p>À la manière d'OpenCode, Pi propose désormais <a href="https://radius.earendil.com/">Radius</a>, une offre d'abonnements à une sélection de modèles (servis par OpenRouter). "Radius extends Pi, beginning with Inference. Earendil is crafting Radius to improve the capability, control and efficiency of using Pi."<br>---<br>Je profite de la contrainte "Windows 11" du Dell Precision pour réparer quelques bricoles qui traînent depuis des mois. J'installe pi sur PowerShell et lui demande de diagnostiquer un problème qui fait que je peux utiliser uv mais pas le mettre à jour. J'avais plusieurs fois essayé de trouver une solution en dialoguant avec ChatGPT ou Claude, mais ça ne marchait jamais.</p>
+<p>Anthropic a décidément le vent en poupe. Chaque billet de leur blog claude.dev génère de nombreuses vidéos sur YouTube. En ce moment c'est <a href="https://claude.dev/blog/unhobbling-agent-harnesses/">ce billet</a> qui fait le buzz. Quitte à me répéter, Mario Zechner avait tout compris from day one. Les vidéos sont souvent rien de plus que des explications du billet. Alors faut-il lire le billet ou regarder les vidéos ? Je suis partagé. De plus en plus je visionne les vidéos en faisant autre chose, comme des exercices de remise en forme pour mon dos. Quand les vidéos sont bien faites, ça peut valoir le coup (<a href="https://www.youtube.com/watch?v=YafF4wKPeJ0">video 1</a>, <a href="https://www.youtube.com/watch?v=dr85dWcd5z4">video 2</a>).<br>---<br>À la manière d'OpenCode, Pi propose désormais <a href="https://radius.earendil.com/">Radius</a>, une offre d'abonnements à une sélection de modèles (servis par OpenRouter). "Radius extends Pi, beginning with Inference. Earendil is crafting Radius to improve the capability, control and efficiency of using Pi."<br>---<br>Je profite de la contrainte "Windows 11" du Dell Precision pour réparer quelques bricoles qui traînent depuis des mois. J'installe pi sur PowerShell et lui demande de diagnostiquer un problème qui fait que je peux utiliser uv mais pas le mettre à jour. J'avais plusieurs fois essayé de trouver une solution en dialoguant avec ChatGPT ou Claude, mais ça ne marchait jamais.</p>
 <p>Pi avec Haiku résoud le problème et m'explique que deux versions de PowerShell cohabitent : "Windows ships with Windows PowerShell 5.1 (powershell.exe), which is a built-in component and can't be uninstalled. PowerShell 7 (pwsh.exe) is a separate, modern, cross-platform install that runs side by side with it and doesn't replace it." C'est bien du Windows ! Je trouve ça complètement absurde. Sur ma machine, probablement à cause de bidouilles non maîtrisées, seul PowerShell 7 était sur PATH. Je croyais naïvement qu'installer PowerShell 7 écrasait toutes les autres versions.</p>]]></description>
 </item>
 
@@ -767,7 +777,7 @@ ln -sfn ~/llama.cpp/llama-${TAG} ~/llama.cpp/current</code></pre></p>
 <guid isPermaLink="false">logbook-06-07-2026</guid>
 <pubDate>Mon, 06 Jul 2026 00:00:00 +0000</pubDate>
 <description><![CDATA[<p id="06-07-2026"><b>06-07-2026</b></p>
-<p>Ai renommé mon appli "GPX Forecast" et l'ai <a href="https://sebington.github.io/gpx-forecast/">migrée sur Github</a>. Ai ajouté la possibilité d'ouvrir n'importe quel fichier GPX et de consulter des statistiques simples. J'ai en tête pas mal d'idées d'amélioration ou d'ajout de fonctionalités.</p>]]></description>
+<p>Ai renommé mon appli "GPX Forecast" et l'ai <a href="https://github.com/sebington/gpx-forecast">migrée sur Github</a>. Ai ajouté la possibilité d'ouvrir n'importe quel fichier GPX et de consulter des statistiques simples. J'ai en tête pas mal d'idées d'amélioration ou d'ajout de fonctionalités.</p>]]></description>
 </item>
 
 <item>
