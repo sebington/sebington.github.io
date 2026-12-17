@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MCMC Intuition: Human Sampling Interactive</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px;
+      margin: 0;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      padding: 24px;
+      max-width: 800px;
+      width: 100%;
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 1.5rem;
+      color: #1e293b;
+    }
+    p {
+      color: #475569;
+      line-height: 1.5;
+    }
+    .canvas-container {
+      position: relative;
+      margin-top: 16px;
+    }
+    canvas {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background-color: #ffffff;
+      cursor: crosshair;
+    }
+    .controls {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+      align-items: center;
+    }
+    button {
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    button:hover {
+      background-color: #1d4ed8;
+    }
+    button.secondary {
+      background-color: #e2e8f0;
+      color: #334155;
+    }
+    button.secondary:hover {
+      background-color: #cbd5e1;
+    }
+    .stats {
+      margin-left: auto;
+      font-size: 0.9rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Human Probability Density Sampling</h1>
+  <p>
+    <strong>Instructions:</strong> Click anywhere inside the canvas along the horizontal axis to add samples. 
+    Try to make your distribution of points match the underlying target density curve!
+  </p>
+
+  <div class="canvas-container">
+    <canvas id="mcmcCanvas" width="750" height="380"></canvas>
+  </div>
+
+  <div class="controls">
+    <button id="resetBtn" class="secondary">Reset Samples</button>
+    <button id="toggleTargetBtn">Toggle Target Curve</button>
+    <span class="stats" id="sampleCount">Samples: 0</span>
+  </div>
+</div>
+
+<script>
+  const canvas = document.getElementById('mcmcCanvas');
+  const ctx = canvas.getContext('2d');
+  const sampleCountEl = document.getElementById('sampleCount');
+  const resetBtn = document.getElementById('resetBtn');
+  const toggleTargetBtn = document.getElementById('toggleTargetBtn');
+
+  const width = canvas.width;
+  const height = canvas.height;
+  const margin = { top: 30, right: 30, bottom: 50, left: 50 };
+  const plotWidth = width - margin.left - margin.right;
+  const plotHeight = height - margin.top - margin.bottom;
+
+  const xMin = -4, xMax = 4;
+  const yMin = 0, yMax = 0.5;
+
+  let samples = [];
+  let showTarget = true;
+
+  // Target Distribution: Mixture of two Gaussians (Bimodal)
+  function targetDensity(x) {
+    const w1 = 0.6, mu1 = -1.2, sigma1 = 0.8;
+    const w2 = 0.4, mu2 = 1.5, sigma2 = 0.6;
+    
+    const g1 = (1 / (sigma1 * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * Math.pow((x - mu1) / sigma1, 2));
+    const g2 = (1 / (sigma2 * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * Math.pow((x - mu2) / sigma2, 2));
+    
+    return w1 * g1 + w2 * g2;
+  }
+
+  function xToCanvas(x) {
+    return margin.left + ((x - xMin) / (xMax - xMin)) * plotWidth;
+  }
+
+  function canvasToX(px) {
+    return xMin + ((px - margin.left) / plotWidth) * (xMax - xMin);
+  }
+
+  function yToCanvas(y) {
+    return margin.top + plotHeight - ((y - yMin) / (yMax - yMin)) * plotHeight;
+  }
+
+  function drawAxes() {
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    // X Axis
+    ctx.moveTo(margin.left, margin.top + plotHeight);
+    ctx.lineTo(margin.left + plotWidth, margin.top + plotHeight);
+    // Y Axis
+    ctx.moveTo(margin.left, margin.top);
+    ctx.lineTo(margin.left, margin.top + plotHeight);
+    ctx.stroke();
+
+    // Labels
+    ctx.fillStyle = '#64748b';
+    ctx.font = '12px sans-serif';
+    ctx.textAlign = 'center';
+    for (let x = xMin; x <= xMax; x += 2) {
+      const cx = xToCanvas(x);
+      ctx.fillText(x, cx, margin.top + plotHeight + 20);
+    }
+  }
+
+  function drawTargetCurve() {
+    if (!showTarget) return;
+
+    ctx.strokeStyle = '#2563eb';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+
+    const steps = 300;
+    for (let i = 0; i <= steps; i++) {
+      const x = xMin + (i / steps) * (xMax - xMin);
+      const y = targetDensity(x);
+      const cx = xToCanvas(x);
+      const cy = yToCanvas(y);
+
+      if (i === 0) ctx.moveTo(cx, cy);
+      else ctx.lineTo(cx, cy);
+    }
+    ctx.stroke();
+  }
+
+  function drawHistogram() {
+    if (samples.length === 0) return;
+
+    const numBins = 30;
+    const binWidth = (xMax - xMin) / numBins;
+    const counts = new Array(numBins).fill(0);
+
+    samples.forEach(x => {
+      if (x >= xMin && x <= xMax) {
+        const binIndex = Math.min(Math.floor((x - xMin) / binWidth), numBins - 1);
+        counts[binIndex]++;
+      }
+    });
+
+    ctx.fillStyle = 'rgba(148, 163, 184, 0.35)';
+    ctx.strokeStyle = '#64748b';
+    ctx.lineWidth = 1;
+
+    for (let i = 0; i < numBins; i++) {
+      const binXMin = xMin + i * binWidth;
+      // Convert count to density: count / (total * binWidth)
+      const density = counts[i] / (samples.length * binWidth);
+      
+      const x1 = xToCanvas(binXMin);
+      const x2 = xToCanvas(binXMin + binWidth);
+      const y = yToCanvas(density);
+      const basey = yToCanvas(0);
+
+      ctx.fillRect(x1, y, x2 - x1, basey - y);
+      ctx.strokeRect(x1, y, x2 - x1, basey - y);
+    }
+  }
+
+  function drawSamples() {
+    ctx.fillStyle = '#ef4444';
+    const sampleY = margin.top + plotHeight + 10;
+
+    samples.forEach(x => {
+      const cx = xToCanvas(x);
+      ctx.beginPath();
+      ctx.arc(cx, sampleY, 4, 0, 2 * Math.PI);
+      ctx.fill();
+    });
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, width, height);
+    drawAxes();
+    drawHistogram();
+    drawTargetCurve();
+    drawSamples();
+    sampleCountEl.textContent = `Samples: ${samples.length}`;
+  }
+
+  canvas.addEventListener('click', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const mouseX = e.clientX - rect.left;
+    if (mouseX >= margin.left && mouseX <= margin.left + plotWidth) {
+      const xVal = canvasToX(mouseX);
+      samples.push(xVal);
+      render();
+    }
+  });
+
+  resetBtn.addEventListener('click', () => {
+    samples = [];
+    render();
+  });
+
+  toggleTargetBtn.addEventListener('click', () => {
+    showTarget = !showTarget;
+    render();
+  });
+
+  render();
+</script>
+</body>
+</html>
