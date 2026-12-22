@@ -13,7 +13,7 @@
 <guid isPermaLink="false">logbook-22-12-2026</guid>
 <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
 <description><![CDATA[<p id="22-12-2026"><b>22-12-2026</b></p>
-<p>Hier soir, Olivier m'annonce la sortie de Sonnet et d'Opus 5.6 et <a href="https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion">l'offre d'Anthropic</a> pour les vacances de Noël... Cet après-midi, tandis que j'attends la livraison de ma nouvelle config, je me remet dans le bain en testant Opus sur le laptop. Je revisite mon fork de veilleinfo, que je n'avais pas touché depuis le 29 août. Je répare des bugs et simplifie l'interface. Ce faisant, j'oublie de connecter pi à mon abonnement et perd bêtement 3 dollars de crédit API.</p>
+<p>Hier soir, Olivier m'annonce la sortie de Sonnet et d'Opus 5.6 et <a href="https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion">l'offre d'Anthropic</a> pour les vacances de Noël... Cet après-midi, tandis que j'attends la livraison de ma nouvelle config, je me remets dans le bain en testant Opus sur le laptop. Je revisite mon fork de veilleinfo, que je n'avais pas touché depuis le 29 août. Je répare des bugs et simplifie l'interface. Ce faisant, j'oublie de connecter pi à mon abonnement et perd bêtement 3 dollars de crédit API.</p>
 <p>Puis je dépoussière <a href="https://github.com/sebington/voice2prompt-rust">voice2prompt-rust</a> qui ne fonctionnait plus sur le laptop. Opus détecte et corrige pas mal de bugs. Cerise sur le gâteau, je parviens cette fois à générer un <a href="https://github.com/sebington/voice2prompt-rust/releases/tag/v0.1.1">release</a> avec Github Actions, qu'il me faudra tester sur une autre machine pour voir si ça marche.</p>]]></description>
 </item>
 
