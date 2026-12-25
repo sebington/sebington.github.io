@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" data-look="1998">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waving</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="desk">
+  <a href="#start" class="home">Waving</a>
+  <fieldset class="look">
+    <legend>Look</legend>
+    <label><input type="radio" name="look" value="1998" checked><span>1998</span></label>
+    <label><input type="radio" name="look" value="today"><span>Today</span></label>
+  </fieldset>
+</header>
+
+<main>
+
+<section class="form" id="start" data-title="Waving">
+  <div class="menu"><button data-act="welcome">Click Here!</button><button data-help="poster:contents">About the Project</button></div>
+  <div class="client start">
+    <div class="marquee">
+      <canvas id="hero" aria-hidden="true"></canvas>
+      <h1>Waving</h1>
+    </div>
+    <a class="btn big" href="#super">Wave Superposition</a>
+    <a class="btn big" href="#diffrac">Diffraction - Interference</a>
+  </div>
+</section>
+
+<section class="form" id="super" data-title="Superposition" hidden>
+  <div class="menu">
+    <button data-act="hello">Start</button><button data-help="super:contents">Help</button>
+    <button data-act="phasors" id="mnuPhasors">Phasors</button><a href="#fourier">Fourier</a>
+  </div>
+  <div class="client super">
+    <canvas class="scope s1" id="wave1" role="img" aria-label="Wave 1"></canvas>
+    <div class="ctl c1"><h2 class="tag">Wave #1</h2>
+      <div class="sl" data-k="a1" data-l="Amplitude" data-min="0" data-max="5" data-c="y"></div>
+      <div class="sl" data-k="f1" data-l="Frequency" data-min="1" data-max="20" data-c="y"></div></div>
+    <fieldset class="phase"><legend>Phase difference</legend><div id="phases"></div></fieldset>
+    <div class="liss"><canvas class="scope sq" id="lissajous" role="img" aria-label="Lissajous figure of wave 1 against wave 2"></canvas>
+      <h2 class="tag">Lissajous figure</h2></div>
+    <button class="btn plot" data-act="plot">Plot</button>
+    <canvas class="scope s2" id="wave2" role="img" aria-label="Wave 2"></canvas>
+    <div class="ctl c2"><h2 class="tag">Wave #2</h2>
+      <div class="sl" data-k="a2" data-l="Amplitude" data-min="0" data-max="5" data-c="g"></div>
+      <div class="sl" data-k="f2" data-l="Frequency" data-min="1" data-max="20" data-c="g"></div></div>
+    <canvas class="scope sr" id="result" role="img" aria-label="Resultant wave"></canvas>
+    <div class="ctl cr"><h2 class="tag">Resultant Wave</h2><output class="read r" id="resAmp"></output></div>
+    <a class="btn exit" href="#start">Exit</a>
+  </div>
+</section>
+
+<section class="form" id="fourier" data-title="Fourier" hidden>
+  <div class="menu"><button data-help="super:Fourier">Help</button></div>
+  <div class="client fourier">
+    <canvas class="scope" id="fourierPlot" role="img" aria-label="Sum of the chosen number of harmonics"></canvas>
+    <div class="fctl">
+      <fieldset class="shapes"><legend class="vh">Waveform</legend>
+        <label class="opt"><input type="radio" name="shape" value="square" checked>Square</label>
+        <label class="opt"><input type="radio" name="shape" value="triangle">Triangle</label>
+        <label class="opt"><input type="radio" name="shape" value="sawtooth">Sawtooth</label></fieldset>
+      <div class="sl" data-k="terms" data-l="Terms" data-min="1" data-max="20" data-c="y"></div>
+    </div>
+    <a class="btn exit" href="#super">Exit</a>
+  </div>
+</section>
+
+<section class="form" id="diffrac" data-title="Diffraction" hidden>
+  <div class="menu">
+    <button data-act="save">Save Current Settings</button><button data-act="recall">Recall Settings</button>
+    <button data-help="diffrac:contents">Help</button><button data-act="reset">Reset</button><a href="#photons">Photons</a>
+  </div>
+  <div class="client diffrac">
+    <canvas class="scope" id="pattern" role="img" aria-label="Light intensity against angle"></canvas>
+    <div class="dctl">
+      <div class="sl" data-k="width" data-l="Slit Width" data-min="1" data-max="20" data-c="g"></div>
+      <div class="sl" data-k="spacing" data-l="Slit Spacing" data-min="1" data-max="20" data-c="g"></div>
+      <div class="sl" data-k="lambda" data-l="Wavelength" data-min="1" data-max="10" data-c="g"></div>
+      <div class="sl" data-k="i0" data-l="Intensity" data-min="1" data-max="50" data-big="10" data-c="g"></div>
+      <div class="sl" data-k="slits" data-l="Nb of slits" data-min="1" data-max="20" data-c="g"></div>
+    </div>
+    <div class="cmds">
+      <button class="btn" data-act="drawPattern" id="cmdPattern">Draw Pattern</button>
+      <button class="btn" data-act="drawEnv" id="cmdEnv">Draw Envelope</button>
+      <button class="btn" data-act="clear">Clear Screen</button>
+      <a class="btn" href="#start">Exit</a>
+    </div>
+  </div>
+</section>
+
+<section class="form" id="photons" data-title="Photons" hidden>
+  <div class="menu"><button data-help="diffrac:intro">Help</button></div>
+  <div class="client photons">
+    <canvas class="scope" id="screen" role="img" aria-label="Photons arriving on the screen"></canvas>
+    <div class="pctl">
+      <canvas class="scope sq" id="prob" role="img" aria-label="Probability of arrival against angle"></canvas>
+      <div class="sl" data-k="pw" data-l="Slit Width" data-min="1" data-max="20" data-c="w"></div>
+      <div class="sl" data-k="ps" data-l="Slit Spacing" data-min="1" data-max="20" data-c="w"></div>
+      <div class="sl" data-k="pl" data-l="Wavelength" data-min="1" data-max="10" data-c="w"></div>
+      <button class="btn" data-act="fire">Start</button>
+      <button class="btn" data-act="stop">Stop</button>
+      <a class="btn" href="#diffrac">Exit</a>
+      <output id="count" class="count"></output>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="float" id="phasorWin" role="dialog" aria-label="Phasor Diagram" hidden>
+  <div class="title"><button class="sys" data-act="closePhasor" aria-label="Close"></button><span>Phasor Diagram</span></div>
+  <div class="client phasor">
+    <canvas class="scope" id="phasor" role="img" aria-label="Phasor diagram"></canvas>
+    <output class="read y" id="phA1"></output><output class="read g" id="phA2"></output>
+    <output class="read p" id="phP"></output><output class="read r" id="phR"></output>
+    <button class="btn" data-act="closePhasor">Close</button>
+  </div>
+</div>
+
+<div class="float" id="helpWin" role="dialog" aria-label="Help" hidden>
+  <div class="title"><button class="sys" data-act="closeHelp" aria-label="Close"></button><span id="helpCap">Help</span></div>
+  <div class="menu tools"><button data-act="helpContents">Contents</button><button data-act="helpBack" id="helpBack">Back</button></div>
+  <div class="hbody" id="helpBody" tabindex="0"></div>
+</div>
+
+<dialog id="msg"><div class="title"><span id="msgCap"></span></div><p id="msgText"></p>
+  <form method="dialog"><button class="btn">OK</button></form></dialog>
+
+<dialog id="color"><div class="title"><span>Color</span></div>
+  <p>Basic Colors:</p><div id="swatches"></div>
+  <form method="dialog"><button class="btn" value="ok">OK</button><button class="btn" value="">Cancel</button></form></dialog>
+
+<script src="physics.js"></script>
+<script src="help-content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
