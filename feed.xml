@@ -5,16 +5,27 @@
 <link>http://bytepacking.free.fr/</link>
 <description>Carnet de notes d'un traducteur passionné d'IA</description>
 <language>fr</language>
-<lastBuildDate>Wed, 23 Dec 2026 00:00:00 +0000</lastBuildDate>
+<lastBuildDate>Fri, 25 Dec 2026 00:00:00 +0000</lastBuildDate>
 <atom:link href="http://bytepacking.free.fr/feed.xml" rel="self" type="application/rss+xml" />
+<item>
+<title>25-12-2026</title>
+<link>http://bytepacking.free.fr/#25-12-2026</link>
+<guid isPermaLink="false">logbook-25-12-2026</guid>
+<pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+<description><![CDATA[<p id="25-12-2026"><b>25-12-2026</b></p>
+<p>J'installe llamacpp sur Cachy avec la commande <code>curl -LsSf https://llama.app/install.sh | sh</code> puis utilise <code>llama serve -hf ggml-org/gemma-4-E2B-it-GGUF:Q8_0</code> pour tester un petit modèle de 5,5 Go. Les performances (5 token/sec) sont très décevantes et incompréhensibles. Sur Ubuntu cet été j'obtenais 10 token/sec avec un modèle 3 fois plus gros (gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf) ! Je désinstalle tout et me dis que je referai l'essai en installant tout "manuellement" comme c'était le cas auparavant.<br>---<br>Je donne les fichiers d'un projet développé en Visual Basic en 1998 en pâture à Opus 5.6 avec le prompt suivant :</p>
+<p><pre><code>This is a Visual Basic project files from 1998 that was simulating certain aspects of the behavior of light. From the available files, can you best guess what it looked like and reproduce it as an interactive modern web app in vanilla JS or else?</code></pre></p>
+<p>Voici le résultat.</p>]]></description>
+</item>
+
 <item>
 <title>23-12-2026</title>
 <link>http://bytepacking.free.fr/#23-12-2026</link>
 <guid isPermaLink="false">logbook-23-12-2026</guid>
 <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
 <description><![CDATA[<p id="23-12-2026"><b>23-12-2026</b></p>
-<p>Je monte mon nouvel ordi avec le nouveau SSD M2 de 512 Go. Mais juste avant j'essaie de démarrer des OS déjà installés sur mes autres SSD SATA. A ma grande surprise Manjaro démarre mais Ubuntu refuse. Opus m'explique qu'Ubuntu est probablement installé en mode "Legacy" et non en "UEFI". J'essaie d'activer le CSM (Compatibility Support Module) dans le BIOS, mais ça ne change rien. De fait Opus ajoute que de nombreuses cartes mères récentes proposent un CSM limité voire rien du tout et que dans ce cas il faut bidouiller : créer une partition EFI et réinstaller le bootloader sur le SSD lui même. Autant réinstaller tout, ça prendra moins de temps.</p>
-<p>J'essaie d'installer Omarchy 4.6 sur le M2, juste pour voir si c'est aussi rapide qu'ils le disent. L'installation ne prend que 8,39 sec, difficile de faire mieux. Mais je ne souhaite pas utiliser Omarchy et l'écrase avec CachyOS. Je passe ensuite pas mal de temps à paramétrer Gnome qui n'est pas configuré comme j'en ai l'habitude dans Ubuntu ou Manjaro. Il me faut par exemple installer <code>gnome-shell-extension-dash-to-dock</code> ou <code>nautilus-python</code>. Le clanker m'aide énormément pour quantité de petits trucs, comme par exemple l'impossibilité de minimiser les fenêtres (WTF!) ou de lancer un terminal à partir d'un dossier. Mais Opus est là et règle les problèmes les uns après les autres. En revanche ce qui est très agréable avec Cachy c'est la rapidité d'installation des paquets et des mises à jour.</p>]]></description>
+<p>Je monte mon nouvel ordi avec le nouveau SSD M2 de 512 Go. Juste avant de configurer le M2, j'essaie de démarrer des OS déjà installés sur mes autres SSD SATA. Manjaro démarre mais Ubuntu refuse. Opus m'explique qu'Ubuntu est probablement installé en mode "Legacy" et non en "UEFI". J'essaie d'activer le CSM (Compatibility Support Module) dans le BIOS, mais ça ne change rien. J'apprends que la plupart des cartes mères récentes proposent un CSM limité, voire rien du tout. Dans ce cas il faut bidouiller : créer une partition EFI et réinstaller le bootloader sur le SSD lui même. Le jeu n'en vaut pas la chandelle.</p>
+<p>Par curiosité, j'installe Omarchy 4.6 sur le M2, juste pour voir si c'est aussi rapide qu'ils le disent. L'installation ne prend que 8,39 sec, difficile de faire mieux. Mais je ne souhaite pas utiliser Omarchy et l'écrase avec CachyOS. Je passe ensuite pas mal de temps à paramétrer Gnome qui n'est pas configuré comme j'en ai l'habitude dans Ubuntu ou Manjaro. Il me faut par exemple installer <code>gnome-shell-extension-dash-to-dock</code> ou <code>nautilus-python</code>. Le clanker m'aide énormément pour quantité de petits trucs, comme par exemple l'impossibilité de minimiser les fenêtres (WTF!) ou de lancer un terminal à partir d'un dossier. Mais Opus est là et règle les problèmes les uns après les autres. En revanche ce qui est très agréable avec Cachy c'est la rapidité d'installation des paquets et des mises à jour.</p>]]></description>
 </item>
 
 <item>
