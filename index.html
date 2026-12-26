@@ -144,12 +144,12 @@ ol>li:before {
 <main>
 <h1>Paradis artificiels ✨</h1>
 <h2><i>Carnet de notes d'un traducteur passionné d'IA</i></h2>
-<p style="color: var(--url-color); font-size: 0.9em; margin-top: 10px;">Dernière modification : 26/12/2026 à 11:33:04<br>
+<p style="color: var(--url-color); font-size: 0.9em; margin-top: 10px;">Dernière modification : 26/12/2026 à 11:35:26<br>
 Contact : sebington arobase gémel point com
 </p>
 
 <p id="26-12-2026"><b>26-12-2026</b></p>
-<p>Petit moment de panique ce matin, je ne trouve plus de trace du modèle <code>gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf</code>, ni sur mes SSD, ni sur Hugging Face. Pendant un moment je me dis que le modèle a été retiré, puis je le retrouve en faisant une recherche plus large via Google qui me redirige vers Hugging Face. Ce qui rend ce modèle spécial et peut-être plus difficile à trouver ce sont les 3 lettre "QAT" qui signifient "Quantization-Aware Training". D'après Google il s'agit d'une technique développée par Unsloth pour limiter la consommation de mémoire ("aimed at cutting memory overhead relative to unquantized weights").</p>
+<p>Petit moment de panique ce matin, je ne trouve plus de trace du modèle <code>gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf</code>, ni sur mes SSD, ni sur Hugging Face. Pendant un moment je me dis que le modèle a été retiré, puis je le retrouve en faisant une recherche plus large via Google qui me redirige vers Hugging Face. Ce qui rend ce modèle spécial et peut-être plus difficile à trouver ce sont les 3 lettres "QAT" qui signifient "Quantization-Aware Training". D'après Google il s'agit d'une technique développée par Unsloth pour limiter la consommation de mémoire ("aimed at cutting memory overhead relative to unquantized weights").</p>
 <p>Je télécharge le modèle, installe llama.cpp (cette fois via le CachyOS Package Installer), charge le modèle en mémoire avec <code>llama-cli -m gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf</code> puis lance une requête <code>Who is David Bowie?</code>. Je vois tout de suite que cette fois ça carbure : [ Prompt: 31,9 t/s | Generation: 16,8 t/s ]. Je passe de 10,0 t/s cet été à 16,8 t/s avec le même modèle. Difficile de savoir exactement quels facteurs expliquent ce gain de performance. Nouvelle carte mère, nouveau processeur, nouvel OS, module llama.cpp optimisé par CachyOS ? Il faudra investiguer.</p>
 <p>Concernant la version QAT de ce modèle, les choses ne sont pas très claires. Sur HF on en trouve <a href="https://huggingface.co/unsloth/gemma-4-26B-A4B-it-qat-GGUF">une version</a> sur le dépôt d'Unsloth et <a href="https://huggingface.co/google/gemma-4-26B-A4B-it-qat-q4_0-gguf">une autre</a> sur le dépôt de Google.</p>
 <p id="25-12-2026"><b>25-12-2026</b></p>
