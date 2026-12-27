@@ -8,6 +8,17 @@
 <lastBuildDate>Sun, 27 Dec 2026 00:00:00 +0000</lastBuildDate>
 <atom:link href="http://bytepacking.free.fr/feed.xml" rel="self" type="application/rss+xml" />
 <item>
+<title>28-12-2026</title>
+<link>http://bytepacking.free.fr/#28-12-2026</link>
+<guid isPermaLink="false">logbook-28-12-2026</guid>
+<pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+<description><![CDATA[<p id="28-12-2026"><b>28-12-2026</b></p>
+<p>Après une tentative avortée d'aller en Normandie, je teste un autre modèle de la famille Gemma-4 (E2B, E4B, 12B, 26B-A4B, 31B) : <a href="unsloth/gemma-4-E4B-it-qat-GGUF:UD-Q4_K_XL">unsloth/gemma-4-E4B-it-qat-GGUF:UD-Q4_K_XL</a> (4,22 Go). Je suis déçu. Malgré sa taille, le modèle reste plus lent que le 26B (15,6 t/s). C'est à n'y rien comprendre.</p>
+<p>Je me documente sur le Quantization-Aware Training (QAT) : grosso-modo il s'agit d'une technique consistant à quantiser les poids du modèle lors de son entrainement. Bien menée, cette technique peut permettre quasiment d'égaler la précision du modèle non compressé ! On pourra regarder <a href="https://www.youtube.com/watch?v=MxHnpvlFi9c">cette vidéo</a>, très bien faite, pour comprendre de quoi il retourne.</p>
+<p>Comme tous les modèles de la famille Gemma-4 sont "QAT", je ne comprends pas pourquoi un modèle plus petit n'est pas plus rapide. Je finis par trouver la réponse dans <a href="https://gemma4all.com/blog/gemma-4-quantization-guide">ce billet de blog</a> : le 26B fait figure d'exception dans la famille Gemma : <b>c'est le seul à être un Mixture-Of-Experts (MOE)</b>. Cet été j'attribuais ses qualités à cette propriété (MOE) sans creuser davantage, et maintenant je suis aveuglé par QAT au point d'en oublier MOE. La conclusion de ces investigations est probablement ceci : ce qui rend le 26B assez exceptionnel, c'est <b>la combinaison de MOE et de QAT</b>. Quand on tape "MOE QAT" dans Hugging Face, on obtient 243 modèles : presque tous sont des "remix" de Gemma-4-26B.</p>]]></description>
+</item>
+
+<item>
 <title>27-12-2026</title>
 <link>http://bytepacking.free.fr/#27-12-2026</link>
 <guid isPermaLink="false">logbook-27-12-2026</guid>
