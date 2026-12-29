@@ -5,8 +5,17 @@
 <link>http://bytepacking.free.fr/</link>
 <description>Carnet de notes d'un traducteur passionné d'IA</description>
 <language>fr</language>
-<lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
+<lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0000</lastBuildDate>
 <atom:link href="http://bytepacking.free.fr/feed.xml" rel="self" type="application/rss+xml" />
+<item>
+<title>29-12-2026</title>
+<link>http://bytepacking.free.fr/#29-12-2026</link>
+<guid isPermaLink="false">logbook-29-12-2026</guid>
+<pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+<description><![CDATA[<p id="29-12-2026"><b>29-12-2026</b></p>
+<p>Dans son <a href="https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/">dernier billet</a> daté du 27 décembre, Armin Ronacher se montre préoccupé par l'évolution du développement informatique à l'ère de l'IA. Il reconnaît s'être trompé au début de l'année en pensant que les modèles avaient atteint leur plafond. Il voit les IA commencer à écrire leur propre code, illisible pour les humains. Certains de ses proches commencent à rejeter ces outils, pour des raisons qu'il approuve. Il craint que le monde de l'open source soit corrompu par un déluge de slop. Les IA peuvent cloner et améliorer n'importe quel projet existant. Peu à peu les prouesses n'attirent plus guère l'attention et l'effort créatif devient difficile à évaluer. Les développeurs sont « condamnés » à créer des logiciels toujours plus ambitieux. Ronacher réclame davantage de modèles à poids ouverts, des tokens moins chers et des lois protégeant le bien commun. Il estime anormal que des entreprises privées décident seules de l'usage de ces modèles. Il dit rester optimiste mais il m'inquiète tout de même un peu.</p>]]></description>
+</item>
+
 <item>
 <title>28-12-2026</title>
 <link>http://bytepacking.free.fr/#28-12-2026</link>
@@ -1880,7 +1889,7 @@ git status</code></pre></p>]]></description>
 <guid isPermaLink="false">logbook-19-12-2025</guid>
 <pubDate>Fri, 19 Dec 2025 00:00:00 +0000</pubDate>
 <description><![CDATA[<p id="19-12-2025"><b>19-12-2025</b></p>
-<p>Depuis des mois je me dis qu'il serait temps de faire un backup de tous mes fichiers GPX en ligne sur Komoot. C'était autrefois possible avec <a href="https://github.com/ThePBone/KomootGPX">KomootGPX</a> un outil en Python disponible sur Github. Le hic c'est que ça ne fonctionnait plus depuis plusieurs années. J'y retourne à tout hasard et constate avec surprise que le dépôt a déménagé vers <a href="https://github.com/timschneeb/KomootGPX">https://github.com/timschneeb/KomootGPX</a>, que ça fonctionne à nouveau, et qu'en plus uv gère très bien l'outil. Je fais d'abord <code>uv tool install komootgpx</code>, puis <code>uv run komootgpx -a</code>, je tape mes identifiants et à mon grand ravissement l'outil télécharge les 776 fichiers GPX de mon compte Komoot.</p>]]></description>
+<p>Depuis des mois je me dis qu'il serait temps de faire un backup de tous mes fichiers GPX en ligne sur Komoot. C'était autrefois possible avec KomootGPX (https://github.com/ThePBone/KomootGPX) un outil en Python disponible sur Github. Le hic c'est que ça ne fonctionnait plus depuis plusieurs années. J'y retourne à tout hasard et constate avec surprise que le dépôt a déménagé vers <a href="https://github.com/timschneeb/KomootGPX">https://github.com/timschneeb/KomootGPX</a>, que ça fonctionne à nouveau, et qu'en plus uv gère très bien l'outil. Je fais d'abord <code>uv tool install komootgpx</code>, puis <code>komootgpx -a</code>, je tape mes identifiants et à mon grand ravissement l'outil télécharge les 776 fichiers GPX de mon compte Komoot.</p>]]></description>
 </item>
 
 <item>
